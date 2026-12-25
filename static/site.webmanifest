@@ -1,0 +1,11 @@
+{
+  "name": "Huntu",
+  "short_name": "Huntu",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "background_color": "#06040e",
+  "theme_color": "#06040e",
+  "display": "browser"
+}

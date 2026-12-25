@@ -1,0 +1,222 @@
+{#- Huntu's page. While `published` in config.toml is false, it asks search
+    engines to leave it out. A download without an address leads to the end
+    of the page.
+
+    The versions and the downloads come from the notice of the newest
+    release, which Huntu's updater reads too: a line with a signature, and
+    then JSON. A release can be of one system alone, so each has a version of
+    its own. The page relies on https and does not check the signature, but
+    it leads only to a file among the releases of Huntu's repository. A notice
+    that says something else fails the build. -#}
+{%- set repo = config.extra.repo -%}
+{%- set notice = load_data(url=config.extra.notice, format="plain", required=config.extra.released) -%}
+{%- set version = "" -%}
+{%- set young = true -%}
+{%- set mac = "" -%}{%- set intel = "" -%}
+{%- set deb = false -%}{%- set rpm = false -%}
+{%- set tar_x86 = "" -%}{%- set tar_arm = "" -%}
+{%- set for_mac = "" -%}{%- set for_linux = "" -%}
+{%- if notice -%}
+  {%- set lines = notice | split(pat="
+") -%}
+  {%- set rest = lines[1:] -%}
+  {%- set release = load_data(literal=rest | join(sep=" "), format="json") -%}
+  {%- if release.program != "huntu" -%}{{ throw(message="the release notice is of another program") }}{%- endif -%}
+  {%- if release.version is not matching(pat="^[0-9]+[.][0-9]+[.][0-9]+$") -%}{{ throw(message="the release notice names no version") }}{%- endif -%}
+  {%- set_global version = release.version -%}
+  {%- set_global young = release.version is starting_with(pat="0.") -%}
+  {%- for platform, files in release.files -%}
+    {%- for delivery, file in files -%}
+      {%- if file.version is not matching(pat="^[0-9]+[.][0-9]+[.][0-9]+$") -%}{{ throw(message="the release notice names a file without a version") }}{%- endif -%}
+      {%- if delivery == "dmg" or delivery == "tarball" -%}
+        {%- if file.url is not starting_with(pat=repo ~ "/releases/download/") -%}{{ throw(message="the release notice leads elsewhere than Huntu's releases") }}{%- endif -%}
+      {%- endif -%}
+      {%- if platform == "macos-aarch64" and delivery == "dmg" -%}{%- set_global mac = file.url -%}{%- endif -%}
+      {%- if platform == "macos-x86_64" and delivery == "dmg" -%}{%- set_global intel = file.url -%}{%- endif -%}
+      {%- if platform is starting_with(pat="macos-") -%}{%- set_global for_mac = file.version -%}{%- endif -%}
+      {%- if platform is starting_with(pat="linux-") -%}
+        {%- set_global for_linux = file.version -%}
+        {%- if delivery == "deb" -%}{%- set_global deb = true -%}{%- endif -%}
+        {%- if delivery == "rpm" -%}{%- set_global rpm = true -%}{%- endif -%}
+        {%- if delivery == "tarball" and platform == "linux-x86_64" -%}{%- set_global tar_x86 = file.url -%}{%- endif -%}
+        {%- if delivery == "tarball" and platform == "linux-aarch64" -%}{%- set_global tar_arm = file.url -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- set title = "Huntu: a free VPN that makes your computer’s connections anonymous" -%}
+{%- set code_public = config.extra.code_public or version -%}
+{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is free, with no account." -%}
+<!DOCTYPE html>
+<html lang="en" class="on" data-os="mac" data-pick="mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "partials/policy.html" %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ about }}">
+<link rel="canonical" href="{{ config.base_url }}/">
+{% if not config.extra.published %}<meta name="robots" content="noindex">
+{% endif %}<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06040e">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Huntu">
+<meta property="og:title" content="Nothing changes. Except who sees you.">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:url" content="{{ config.base_url }}/">
+<meta property="og:image" content="{{ config.base_url }}/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Huntu: Nothing changes. Except who sees you.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication",
+ "name": "Huntu",
+ "description": "{{ about }}",
+ "url": "{{ config.base_url }}/",
+ "applicationCategory": "SecurityApplication",
+{% if version %} "softwareVersion": "{{ version }}",
+{% endif %} "operatingSystem": "macOS 14 and later, Linux",
+ "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
+ "publisher": {"@type": "Organization", "name": "The Veiled Project", "url": "https://veiledproject.org/"}}
+</script>
+<link rel="preload" href="/img/still-a0.avif" as="image" type="image/avif" media="(min-width: 53.8125em)">
+<link rel="preload" href="/img/still-a0-n.avif" as="image" type="image/avif" media="(max-width: 53.75em)">
+<link rel="preload" href="/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/first.js?v={{ get_hash(path="js/first.js", sha_type=256, base64=false) | truncate(length=10, end="") }}"></script>
+<link rel="stylesheet" href="/css/page.css?v={{ get_hash(path="css/page.css", sha_type=256, base64=false) | truncate(length=10, end="") }}">
+</head>
+<body>
+<a class="skip" href="#same">Skip to the content</a>
+<svg class="shapes" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="40 80 432 334"><path d="M96 236 256 92 416 236H336L256 164 176 236ZM196 236 256 182 316 236H282L256 212 230 236Z"/><path stroke="currentColor" stroke-width="8" d="M56 256H206M306 256H456"/><path class="em" d="M256 236 276 256 256 276 236 256Z"/><path class="lo" d="M96 276H176L236 330V402ZM416 276H336L276 330V402Z"/></symbol></svg>
+<nav class="bar" aria-label="Huntu"><a class="brand" href="#top" aria-label="Huntu, to the top"><svg class="m" aria-hidden="true"><use href="#mark"/></svg>{% include "partials/word.html" %}</a>
+  <ul><li><a href="#same">The app</a></li><li><a href="#see">Who sees you</a></li><li><a href="#tor">How it works</a></li><li><a href="#vpn">Why Huntu</a></li><li><a href="#know">Good to know</a></li></ul>
+  <a class="go cut" href="#get">Get Huntu</a></nav>
+
+<header class="hero" id="top">
+  <canvas id="land" aria-hidden="true"></canvas><canvas id="flat" aria-hidden="true"></canvas>
+  <div class="say">
+    {% include "partials/runes.html" %}
+    <p class="logo"><svg class="m" aria-hidden="true"><use href="#mark"/></svg>{% include "partials/word.html" %}</p>
+    <h1>Nothing changes. <br><em>Except who sees you.</em></h1>
+    <p class="sub" id="under">Huntu is a free VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
+    <div class="slot" id="slot"></div>
+    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b></a><span>{% if code_public %}Free and open source.{% else %}Free of charge.{% endif %} No account.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux">Other platforms</b><b class="os windows ios android">For Mac and Linux</b></a>{% include "partials/chip.html" %}</p>
+  </div>
+</header>
+<!-- The one switch of the page. It starts in the opening and follows. -->
+<div class="dock" id="dock">
+  <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Huntu, on this page" aria-describedby="tell"><i></i></button>
+  <p><b id="state">Off</b><span id="tell">They can see you. Try the switch.</span></p>
+</div>
+
+<main>
+<section class="wrap two" id="same">
+  <div>
+    <h2>Same browser. <br>Same mail. <br><em>Same everything.</em></h2>
+    <p class="lede">Huntu joins your computer as one more network connection, like Wi-Fi or a cable. All your internet traffic takes it, or goes nowhere.</p>
+    <p>There is nothing to set in any app, and what you run in a terminal is covered too. Turn Huntu on, and carry on.</p>
+    <h3 class="what">Where others see them go</h3>
+    <ul class="apps"><li><span>Your browser</span><b data-x="news.example"></b></li><li><span>Your mail</span><b data-x="mail.example"></b></li><li><span>Your messages</span><b data-x="chat.example"></b></li><li><span>Your terminal</span><b data-x="git.example"></b></li></ul>
+  </div>
+  <figure class="app" aria-label="Huntu’s window">
+    <div class="title"><i></i><i></i><i></i><b>Huntu</b></div>
+    <div class="head"><svg class="m"><use href="#mark"/></svg><p><b class="is">Off</b><span class="safe">Your connections aren’t anonymous.</span></p>
+      <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Huntu, in its window"><i></i></button></div>
+    <div aria-hidden="true"><h4>Activity</h4>
+    <div class="pane"><dl><div><dt>Download</dt><dd id="down">–</dd></div><div><dt>Upload</dt><dd id="up">–</dd></div></dl><canvas id="graph"></canvas><p class="foot"><span>Last 2 minutes</span><span id="sum"></span></p></div>
+    <h4>Connection</h4>
+    <div class="pane rows"><p><span>Network</span><b id="net">–</b></p><p><span>Change IP address<small>This closes your open connections.</small></span><b class="btn">Change</b></p></div></div>
+  </figure>
+</section>
+
+<section class="wrap" id="see">
+  <h2>See what <em>they</em> see.</h2>
+  <p class="lede">In the Norse tales, two ravens fly over the world each day and tell Odin all they saw. Today’s ravens are closer to home. <span class="live">Pick one, and flip the switch.</span></p>
+  <div class="report cut">
+    <div class="who" role="group" aria-label="Who is looking">
+      <button type="button" aria-pressed="true" data-who="0">Your internet provider</button><button type="button" aria-pressed="false" data-who="1">The site you visit</button><button type="button" aria-pressed="false" data-who="2">The café’s Wi-Fi</button></div>
+    <div class="seen"><p class="verdict" id="verdict">Your provider sees that you use Tor. Not one site.</p><ol id="log"><li><span>The site</span>sees an address of the Tor network, not yours.</li><li><span>The Wi-Fi</span>sees that you use Tor. Not one site.</li></ol></div>
+  </div>
+</section>
+
+<section class="gates" id="tor"><canvas id="land2" aria-hidden="true"></canvas><canvas id="flat2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="way lit">
+    <h2>Three beacons. <em>Nobody knows the whole way.</em></h2>
+    <p class="lede">Warnings once crossed the north from fire to fire, along the hilltops. Your connections cross the world the same way, over three computers that volunteers run: the Tor network.</p>
+    <ol><li><b>The first</b> knows you, but not where you go.</li><li><b>The second</b> knows neither.</li><li><b>The last</b> knows where you go, but not who you are.</li></ol>
+    <p>People have trusted Tor with their privacy for over twenty years. Huntu has it built in and uses it for every connection, so there is nothing to set up.</p>
+    </div>
+    <div class="way dark">
+    <h2>One straight line. <em>Everyone knows the whole way.</em></h2>
+    <p class="lede">Without Huntu, your connection runs straight from your real location to the site. Whoever carries it can see both ends.</p>
+    <ol><li><b>Your provider</b> knows you, and every site you visit.</li><li><b>The site</b> knows your address, and roughly where you are.</li></ol>
+    <p>The three dark beacons are computers that volunteers run: the Tor network. Turn Huntu on, and they pass your connection along instead.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="vpn">
+  <div class="nobody">
+    <h2>A VPN asks <br>for your trust. <br><em>Huntu doesn’t need it.</em></h2>
+    <div><p class="lede">Nobody runs Huntu for you. It has no operator, and no servers that your traffic passes, so there is no log to keep, sell or hand over.</p>
+    <p>Volunteers around the world pass your traffic on. No single one knows both you and where you go, so none needs your trust.</p></div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="An ordinary VPN and Huntu compared"><table>
+    <thead><tr><td></td><th scope="col">An ordinary VPN</th><th scope="col" class="us">Huntu</th></tr></thead><tbody>
+    <tr><th scope="row">Who runs the servers</th><td>One company</td><td class="us">Volunteers, on thousands of computers</td></tr>
+    <tr><th scope="row">Who can see both you and where you go</th><td>The company that runs it</td><td class="us">No single one of them</td></tr>
+    <tr><th scope="row">Your address on the internet</th><td>One at a time, for every site</td><td class="us">Usually a different one for each site</td></tr>
+    <tr><th scope="row">What it costs</th><td>Usually a subscription</td><td class="us">Nothing, and no account</td></tr>
+    <tr><th scope="row">If it fails</th><td>Depends on its settings</td><td class="us">Your internet pauses, nothing gets out</td></tr>
+    <tr><th scope="row">Speed</th><td>Usually faster</td><td class="us">Usually slower</td></tr>
+    <tr><th scope="row">Video calls and online games</th><td>Yes</td><td class="us">Mostly no</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="wrap" id="know">
+  <h2>Good to know.</h2>
+  <div class="know">
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M11 12H33L38 17V42H11Z"/><path d="M19 12V7H29V12"/><path class="me" d="M24 18L28.5 22.5L24 27L19.5 22.5ZM16 37V34.5L19.5 31H28.5L32 34.5V37"/></svg><div><h3>Signing in tells them who you are</h3><p>Huntu hides where you are. A site you sign in to still knows it’s you, and a browser can be recognised by its cookies and settings. If you need more, use the Tor Browser.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M5 13H28L33 18V36H5Z"/><path d="M33 23.5L43 16V33L33 25.5"/><path class="me" d="M15.5 20V29.5M22.5 20V29.5"/></svg><div><h3>Some things wait until it’s off</h3><p>Most video calls and online games need a kind of traffic that Tor doesn’t carry. Turn Huntu off for those, and for a hotel’s sign-in page. Until it’s back on, they can see you again.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M6 14V6H14M34 6H42V14M42 34V42H34M14 42H6V34"/><path d="M14 14H30L34 18V34H14Z"/><path class="me" d="M18.5 24.5L22.5 28.5L30 20.5"/></svg><div><h3>A few sites are wary</h3><p>Some ask you to prove that you’re human or to confirm a sign-in, and some turn Tor away.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M12 40H23L29 34V29L23 23H17L11 17V14L15 10H34"/><path d="M34 5H43V15H34Z"/><path class="on-way" d="M26.5 29H31.5V34H26.5ZM17.5 20.5H22.5V25.5H17.5ZM8.5 13H13.5V18H8.5Z"/><path class="me" d="M7 35.5L11.5 40L7 44.5L2.5 40Z"/></svg><div><h3>It’s a longer road</h3><p>Your connections make three stops on the way, so pages take longer to open.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M9 21H34L39 26V43H9Z"/><path d="M15 21V11L20 6H28L33 11V21"/><path class="me" d="M24 27.5L28 31.5L24 35.5L20 31.5Z"/></svg><div><h3>The padlock still matters</h3><p>On a site without https, the last computer on the way can read what you send. Your browser warns you about such sites.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M5 14H20L25 19V37H5Z"/><path d="M32 8V43M46 25.5H38M42 21L37.5 25.5L42 30"/><path class="me" d="M15 21L19.5 25.5L15 30L10.5 25.5Z"/></svg><div><h3>Nothing connects from outside</h3><p>Printers and other devices near you still work. But no one can reach your computer from the internet, and on a server that includes you, over SSH.</p></div></div>
+  </div>
+</section>
+
+<section class="get" id="get"><div class="wrap">
+  <svg class="runes" viewBox="-1 -1 84 18" aria-hidden="true"><path d="M3 0V16M3 7L9 1M3 11L9.5 4.5M23 0V16M19.5 10L26.5 6M39 16V0L44.5 5M59 16V0M54.5 5L59 0L63.5 5M74.5 16V0L80 3.5L74.5 8L80.5 16"/></svg><p class="gloss"><i lang="non">faldr</i> · a white linen hood</p>
+  <h2>Put your <em>hood up.</em></h2>
+  {% include "partials/install.html" %}
+  <p class="small">{% if for_mac and for_linux and for_mac != for_linux %}Version {{ for_mac }} for Mac and {{ for_linux }} for Linux.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} {% if code_public %}Free and open source.{% else %}Huntu will be free and open source.{% endif %}</p>
+</div></section>
+</main>
+<footer class="wrap">
+  <div>
+    {% include "partials/runes.html" %}
+    <p>Huntu is Finnish for a veil.</p>
+    <p>{% if version %}Version {{ version }}{% else %}Not yet released{% endif %}.</p>
+    <p>Part of <a href="https://veiledproject.org">the Veiled Project</a>.</p>
+    <p>Connects through <a href="https://www.torproject.org">the Tor network</a>.</p>
+  </div>
+  <div>
+    {% if code_public %}<p>Free and open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Huntu will be open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
+    <p class="live">The switch on this page is a demonstration. It doesn’t change your own connection.</p>
+    <p>Tor is a trademark of The Tor Project; all rights reserved. Huntu is produced independently and is not endorsed or sponsored by, or affiliated with, the Tor Project.</p>
+  </div>
+</footer>
+
+{% for name in ["raven", "scenes", "page"] %}<script src="/js/{{ name }}.js?v={{ get_hash(path="js/" ~ name ~ ".js", sha_type=256, base64=false) | truncate(length=10, end="") }}"></script>
+{% endfor -%}
+</body>
+</html>

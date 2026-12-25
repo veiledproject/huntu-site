@@ -1,0 +1,98 @@
+{#- How to install Huntu, for each system. `first.js` picks the reader's, and
+    without scripts everything is shown. Before the first release each way is
+    listed; from then on, those that the release notice has files for. The
+    commands are those of packages.veiledproject.org. -#}
+{%- set dmg = mac or intel -%}
+{%- set on_mac = not version or dmg or config.extra.homebrew -%}
+{%- set on_linux = not version or deb or rpm or tar_x86 or tar_arm -%}
+<div class="report cut guide">
+  <div class="who" role="group" aria-label="Your system">
+    <button data-pick="mac">Mac</button><button data-pick="linux">Linux</button><button data-pick="windows">Windows</button><button data-pick="ios">iPhone and iPad</button><button data-pick="android">Android</button>
+  </div>
+  <div class="steps">
+    <div class="for mac">
+      <h3>{% if on_mac %}Huntu for Mac{% else %}There is no Huntu for Mac yet.{% endif %}</h3>
+      {% if not version or dmg -%}
+      <div class="how" data-name="App">
+        <h4>The app</h4>
+        {% if dmg %}<p class="cta">{% if mac %}<a class="cut quiet" data-arch="arm" href="{{ mac }}">Download{% if intel %} for Apple silicon{% endif %}</a>{% endif %}{% if intel %}<a class="cut quiet" data-arch="x86" href="{{ intel }}">Download for Intel</a>{% endif %}</p>
+        {% else %}<p>The download will be here with the first release.</p>
+        {% endif %}<ol><li>Open the download and put Huntu in Applications.</li><li>Open Huntu, and let it install itself with your password.</li><li>Turn it on from the menu bar.</li></ol>
+      </div>
+      {%- endif %}
+      {% if not version or config.extra.homebrew -%}
+      <div class="how" data-name="Homebrew">
+        <h4>The app, with Homebrew</h4>
+        <pre>brew install --cask veiledproject/tap/huntu</pre>
+        <p>Then open Huntu from Applications, and let it install itself with your password.</p>
+      </div>
+      <div class="how" data-name="Command line">
+        <h4>The command alone, with Homebrew</h4>
+        <pre>brew install --formula veiledproject/tap/huntu
+sudo huntu install</pre>
+        <p>Then turn it on:</p>
+        <pre>huntu on</pre>
+      </div>
+      {%- endif %}
+      {% if on_mac %}<p class="needs">For macOS 14 and later.</p>{% endif %}
+    </div>
+    <div class="for linux">
+      <h3>{% if on_linux %}Huntu for Linux{% else %}There is no Huntu for Linux yet.{% endif %}</h3>
+      {% if not version or deb or rpm -%}
+      <div class="how" data-name="One line">
+        <h4>One line, for most systems</h4>
+        <pre>curl --proto '=https' --tlsv1.2 -fsSL https://packages.veiledproject.org/install.sh | sh -s -- huntu
+sudo huntu install</pre>
+        <p>The script adds the Veiled Project’s packages to your system, so updates come with its own.</p>
+      </div>
+      {%- endif %}
+      {% if not version or deb -%}
+      <div class="how" data-name="Debian, Ubuntu">
+        <h4>Debian and Ubuntu</h4>
+        <pre>curl --proto '=https' --tlsv1.2 -fsSLO https://packages.veiledproject.org/veiledproject-release.deb
+sudo apt install ./veiledproject-release.deb
+sudo apt update
+sudo apt install huntu
+sudo huntu install</pre>
+      </div>
+      {%- endif %}
+      {% if not version or rpm -%}
+      <div class="how" data-name="Fedora, RHEL">
+        <h4>Fedora, and RHEL 9 and later</h4>
+        <pre>sudo rpm --import https://packages.veiledproject.org/key.asc
+sudo dnf install https://packages.veiledproject.org/veiledproject-release.rpm
+sudo dnf install huntu
+sudo huntu install</pre>
+      </div>
+      <div class="how" data-name="openSUSE">
+        <h4>openSUSE</h4>
+        <pre>sudo rpm --import https://packages.veiledproject.org/key.asc
+sudo zypper install https://packages.veiledproject.org/veiledproject-release.rpm
+sudo zypper install huntu
+sudo huntu install</pre>
+      </div>
+      {%- endif %}
+      {% if not version or tar_x86 or tar_arm -%}
+      <div class="how" data-name="Tarball">
+        <h4>Tarball</h4>
+        {% if version %}<p class="cta">{% if tar_x86 %}<a class="cut quiet" data-arch="x86" href="{{ tar_x86 }}">Download for x86-64</a>{% endif %}{% if tar_arm %}<a class="cut quiet" data-arch="arm" href="{{ tar_arm }}">Download for ARM64</a>{% endif %}</p>
+        {% else %}<p>The download will be here with the first release.</p>
+        {% endif %}<pre>tar -xzf huntu-*.tar.gz
+sudo ./huntu-*/huntu install</pre>
+      </div>
+      {%- endif %}
+      {% if on_linux -%}
+      <div class="then">
+        <p>Then let yourself control it:</p>
+        <pre>sudo usermod -aG huntu "$USER"</pre>
+        <p>Sign out and in again, and turn it on:</p>
+        <pre>huntu on</pre>
+      </div>
+      <p class="needs">For Linux with systemd and nftables.</p>
+      {%- endif %}
+    </div>
+    <div class="for windows"><h3>There is no Huntu for Windows yet.</h3><p>For now it is for Mac and Linux.</p></div>
+    <div class="for ios"><h3>There is no Huntu for iPhone and iPad yet.</h3><p>For now it is for Mac and Linux.</p></div>
+    <div class="for android"><h3>There is no Huntu for Android yet.</h3><p>For now it is for Mac and Linux.</p></div>
+  </div>
+</div>

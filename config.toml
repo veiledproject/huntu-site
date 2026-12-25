@@ -1,0 +1,24 @@
+# Huntu's website. `zola build` writes it to public/.
+base_url = "https://huntu.io"
+title = "Huntu"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[extra]
+# Whether search engines may list the page.
+published = false
+# The signed notice of Huntu's newest release, which its updater reads too.
+# The page takes the versions and the downloads from it.
+notice = "https://packages.veiledproject.org/huntu/release"
+# Whether there has been a release. While false, a notice that cannot be read
+# means that there is none. Once true, it fails the build, so an outage never
+# makes the page say "Unreleased" again.
+released = false
+repo = "https://github.com/veiledproject/huntu"
+# Whether that repository is public. Until then the page links to nothing in
+# it, and does not call Huntu open source yet. A release says so by itself.
+code_public = false
+# Whether the Homebrew tap has Huntu. The release notice does not say, so set
+# it once `brew install` works. It counts from the first release on.
+homebrew = false

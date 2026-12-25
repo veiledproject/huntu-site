@@ -1,0 +1,1786 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(/fonts/SpaceGrotesk.woff2);
+  font-weight: 400 500;
+  font-display: optional;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(/fonts/JetBrainsMono-Regular.woff2);
+  font-display: optional;
+}
+/* Two worlds: watched is bare moonlight, hidden is electric. Ember is the
+   reader and what they can do; cyan is Huntu, on. --live is the colour of now. */
+:root {
+  color-scheme: dark;
+  --night: #06040e;
+  --deep: #0b0818;
+  --frost: #f1f0fb;
+  --text: #c3c5dc;
+  --muted: #9496b8;
+  --cold: #5fe3ff;
+  --hot: #dfe6f7;
+  --ember: #ff5a3c;
+  --ice: #8ec9f0;
+  --live: var(--hot);
+  --soft: var(--ember);
+  --link: #e6ecfa;
+  --glow: 150, 170, 215;
+  --second: 92, 104, 170;
+  --seam: rgba(150, 150, 230, 0.17);
+  --cut: 14px;
+}
+.on {
+  --live: var(--cold);
+  --soft: #a5efff;
+  --link: #a5efff;
+  --glow: 40, 200, 255;
+  --second: 96, 80, 255;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  background: var(--night);
+}
+body {
+  background: var(--night);
+  color: var(--text);
+  font:
+    400 1.125rem/1.62 "Space Grotesk",
+    ui-sans-serif,
+    sans-serif;
+  font-feature-settings: "ss04";
+  overflow-x: hidden;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+h1,
+h2,
+h3 {
+  color: #fff;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+em {
+  font-style: normal;
+  color: var(--soft);
+}
+h2 {
+  font-size: clamp(2.35rem, min(5.3vw, 8vh), 4.5rem);
+  max-width: 17ch;
+}
+.lede {
+  font-size: 1.3125rem;
+  line-height: 1.52;
+  max-width: 37ch;
+  margin-top: 1.75rem;
+  color: var(--frost);
+  text-wrap: pretty;
+}
+.lede + p {
+  margin-top: 1rem;
+  max-width: 44ch;
+}
+.wrap {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+}
+section.wrap {
+  padding-block: var(--pad);
+}
+/* A link lands with the heading right under the bar, past the space between
+   the parts, and each part fits a laptop's screen above the switch. */
+:root {
+  --pad: clamp(6.5rem, 14vw, 11.5rem);
+  --air: clamp(24px, 14vh - 80px, 96px);
+}
+section.wrap {
+  scroll-margin-top: calc(var(--air) - var(--pad));
+}
+.gates {
+  scroll-margin-top: calc(var(--air) - 110px);
+}
+.get {
+  scroll-margin-top: -48px;
+}
+:focus-visible {
+  outline: 2px solid var(--live);
+  outline-offset: 4px;
+} /* The cut corners clip what lies outside. */
+.cut:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: -6px;
+}
+.quiet:focus-visible,
+.who button:focus-visible {
+  outline-color: var(--live);
+  outline-offset: -5px;
+}
+svg {
+  fill: currentColor;
+}
+.cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+.go,
+.quiet {
+  display: inline-block;
+  padding: 0.85rem 1.65rem;
+  background: var(--ember);
+  color: var(--night);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.go:hover {
+  background: #fff;
+}
+.quiet {
+  background: rgba(150, 150, 230, 0.18);
+  color: var(--frost);
+}
+.quiet:hover {
+  background: rgba(150, 150, 230, 0.32);
+}
+
+.bar {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  min-height: 68px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  transition: background 0.4s;
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--glow), 0.55), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.past .bar {
+  background: rgba(6, 4, 14, 0.78);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.past .bar::after {
+  opacity: 1;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--frost);
+  margin-right: auto;
+  opacity: 0;
+  translate: 0 8px;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    translate 0.35s,
+    visibility 0.35s;
+}
+.past .brand {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+}
+.bar .m {
+  width: 38px;
+  height: 30px;
+}
+.bar .word {
+  height: 19px;
+  width: 74px;
+}
+.bar ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  font-size: 1rem;
+}
+.bar li a {
+  color: var(--frost);
+  text-decoration: none;
+}
+.bar li a {
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.bar .go {
+  white-space: nowrap;
+}
+.bar li a:is(:hover, [aria-current]) {
+  color: var(--soft);
+}
+@media (max-width: 67.5em) {
+  .bar {
+    gap: 24px;
+  }
+  .bar ul {
+    gap: 22px;
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 58.75em) {
+  .bar {
+    gap: 18px;
+  }
+  .bar ul {
+    gap: 15px;
+    font-size: 0.875rem;
+  }
+}
+.bar .go {
+  padding: 0.42rem 1.1rem;
+  font-size: 1rem;
+  --cut: 9px;
+}
+.lo {
+  fill: var(--ice);
+}
+.em {
+  fill: var(--ember);
+}
+
+/* The switch, the same wherever it is. */
+/* A plain switch: the white thumb is always the same, and only the track
+   changes colour. */
+.sw {
+  --w: 92px;
+  --h: 48px;
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 1.5px solid #8f95bd;
+  background: #2b2a44;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition:
+    background 0.24s,
+    border-color 0.24s,
+    box-shadow 0.24s;
+}
+.sw i {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  aspect-ratio: 1;
+  background: #fff;
+  box-shadow: 0 1px 5px rgba(6, 4, 14, 0.55);
+  transform: translateX(calc(var(--at, 0) * (var(--w) - var(--h))));
+  transition: transform 0.24s cubic-bezier(0.35, 0.05, 0.25, 1);
+  will-change: transform;
+}
+.sw.held i {
+  transition: none;
+}
+.sw[aria-checked="true"] {
+  background: #0e8fb8;
+  border-color: var(--cold);
+  box-shadow: 0 0 26px -4px rgba(40, 200, 255, 0.6);
+}
+.sw[aria-checked="true"] i {
+  --at: 1;
+}
+/* The pointer lights the switch and never moves the thumb. */
+.sw:hover {
+  border-color: #c9cdf0;
+}
+.sw[aria-checked="true"]:hover {
+  border-color: #c4f5ff;
+}
+/* One size in both of its places, so that its flight is a glide and nothing in
+   it changes but the frame, which fades in. */
+.dock {
+  --in: 13px;
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 480px;
+  min-height: 76px;
+  padding: 0 var(--in);
+  will-change: translate;
+}
+.dock p {
+  display: grid;
+}
+.dock b {
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--soft);
+}
+.dock span {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--frost);
+  text-shadow: 0 1px 12px #06040e;
+}
+.dock.low {
+  position: fixed;
+  bottom: 22px;
+  left: calc(50% - 240px);
+}
+.dock::before,
+.dock::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: linear-gradient(
+    100deg,
+    rgba(var(--glow), 0.95),
+    rgba(var(--second), 0.45) 55%,
+    rgba(var(--glow), 0.7)
+  );
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.dock::after {
+  inset: 1px;
+  background: #0c0819;
+}
+.dock.low::before,
+.dock.low::after {
+  opacity: 1;
+}
+.dock {
+  transition:
+    opacity 0.45s,
+    visibility 0.45s;
+}
+/* Until the script has given it its place, it would show in the wrong one. */
+.dock:not(.seated) {
+  visibility: hidden;
+}
+.dock.idle {
+  opacity: 0;
+  visibility: hidden;
+}
+.dock.idle:has(:focus-visible) {
+  opacity: 1;
+  visibility: visible;
+}
+/* On a low window it folds to the switch and its state, and covers no text. */
+@media (min-width: 53.8125em) and (max-height: 800px) {
+  .dock.low {
+    width: 180px;
+    left: calc(50% - 90px);
+  }
+  .dock.low span {
+    display: none;
+  }
+}
+.slot {
+  height: 58px;
+  margin-top: 2.25rem;
+}
+
+/* From one world to the other: the page stays live, its colours fade, and
+   the scene draws its veil. */
+@property --live {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfe6f7;
+}
+@property --soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff5a3c;
+}
+@property --link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6ecfa;
+}
+@property --glow {
+  syntax: "<number>#";
+  inherits: true;
+  initial-value: 150, 170, 215;
+}
+@property --second {
+  syntax: "<number>#";
+  inherits: true;
+  initial-value: 92, 104, 170;
+}
+.js {
+  transition:
+    --live 0.5s,
+    --soft 0.5s,
+    --link 0.5s,
+    --glow 0.5s,
+    --second 0.5s;
+}
+
+.hero {
+  position: relative;
+  min-height: max(100svh, 740px);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.hero canvas,
+.gates canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The picture ends inside the shade over it, or a bright row shows at the edge. */
+.hero canvas,
+.hero .still {
+  height: calc(100% - 3px);
+  bottom: auto;
+}
+.gates canvas,
+.gates .still {
+  top: 3px;
+  height: calc(100% - 6px);
+  bottom: auto;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  background: linear-gradient(transparent, var(--night));
+}
+.say {
+  position: relative;
+  z-index: 2;
+  margin-left: max(32px, calc(50% - 620px));
+  padding: 60px 0 40px;
+  max-width: 780px;
+}
+.say::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -34% -22% -34% -50%;
+  background: radial-gradient(closest-side, rgba(6, 4, 14, 0.72), rgba(6, 4, 14, 0.48) 55%, transparent);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #fff;
+  margin-bottom: 2.5rem;
+}
+.logo .m {
+  width: 84px;
+  height: 65px;
+}
+.logo .word {
+  height: 42px;
+  width: 161px;
+}
+h1 {
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 0.99;
+  text-shadow: 0 2px 34px rgba(6, 4, 14, 0.75);
+}
+@media (min-width: 53.8125em) {
+  h1 {
+    white-space: nowrap;
+  }
+}
+.sub {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: var(--frost);
+  max-width: 33ch;
+  margin-top: 1.5rem;
+  text-shadow: 0 1px 14px #06040e;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 2.25rem;
+}
+.cta span {
+  color: var(--frost);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 12px #06040e;
+}
+
+/* Light falls into each part of the page from another side. */
+main > section {
+  position: relative;
+}
+#same::before,
+#see::before,
+#vpn::before,
+#know::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -8% -60%;
+  mask: linear-gradient(transparent, #000 26%, #000 74%, transparent);
+  background:
+    radial-gradient(27.6% 46% at 67.5% 46%, rgba(var(--glow), 0.17), transparent),
+    radial-gradient(24.7% 42% at 55.8% 72%, rgba(var(--second), 0.2), transparent);
+}
+main {
+  position: relative;
+  z-index: 0;
+  overflow-x: clip;
+}
+#see .lede {
+  max-width: 50ch;
+}
+#see::before {
+  background:
+    radial-gradient(30.5% 46% at 32.5% 52%, rgba(var(--second), 0.24), transparent),
+    radial-gradient(21.8% 34% at 45.6% 74%, rgba(var(--glow), 0.13), transparent);
+}
+#know::before {
+  background: radial-gradient(32% 50% at 35.5% 40%, rgba(var(--second), 0.18), transparent);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  gap: 88px;
+  align-items: center;
+}
+.two h2 {
+  font-size: clamp(2.35rem, min(4.6vw, 7vh), 3.9rem);
+}
+.what {
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 1.6rem;
+  line-height: 1.4;
+}
+.apps {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.75rem;
+  max-width: 30rem;
+}
+.apps li {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  align-items: center;
+  height: 42px;
+  border-top: 1px solid var(--seam);
+  color: var(--frost);
+}
+.apps b,
+#log b {
+  font:
+    400 1rem/1.4 "JetBrains Mono",
+    monospace;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  position: relative;
+}
+.apps b i,
+#log b i {
+  font-style: normal;
+  width: 0.6em;
+  flex: none;
+  white-space: pre;
+}
+.apps b svg,
+#log b svg {
+  display: block;
+  width: 0.56em;
+  height: 1.05em;
+  fill: none;
+  stroke: var(--cold);
+  stroke-width: 1.4;
+}
+.app {
+  position: relative;
+  padding: 18px 24px 24px;
+  color: var(--frost);
+  font:
+    400 0.9375rem/1.4 -apple-system,
+    "SF Pro Text",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  background: #0b0f14;
+  box-shadow:
+    0 0 0 1px rgba(var(--glow), 0.45),
+    0 30px 120px -10px rgba(var(--glow), 0.38),
+    0 0 200px 20px rgba(var(--second), 0.22);
+  border-radius: 10px;
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7d8a99;
+}
+.title i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2c3138;
+}
+.title b {
+  margin-left: 12px;
+  font-weight: 600;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 18px;
+}
+.head .m {
+  width: 56px;
+  height: 44px;
+  flex: none;
+  transition: opacity 0.4s;
+}
+html:not(.on) .head .m {
+  opacity: 0.55;
+}
+.head p {
+  display: grid;
+  margin-right: auto;
+}
+.safe {
+  white-space: nowrap;
+}
+.is {
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: #fff;
+}
+.on .is {
+  color: var(--cold);
+}
+.app .sw {
+  --w: 78px;
+  --h: 36px;
+}
+.app .sw i {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+}
+.app h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #8a9bb0;
+  margin: 0 0 8px;
+}
+.pane {
+  border: 1px solid #1d2733;
+  background: #0f161d;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.pane:last-child {
+  margin: 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+dt {
+  color: #8a9bb0;
+}
+dt::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--live);
+}
+dl div + div dt::before {
+  background: #7d7bd6;
+}
+dd {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#graph {
+  display: block;
+  width: 100%;
+  height: clamp(96px, 14vh, 150px);
+  margin: 10px 0 8px;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  color: #8a9bb0;
+  font-size: 0.875rem;
+}
+.rows {
+  padding: 0;
+}
+.rows p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+}
+.rows p + p {
+  border-top: 1px solid #1d2733;
+}
+.rows b {
+  font-weight: 500;
+}
+.rows small {
+  display: block;
+  color: #8a9bb0;
+  font-size: 0.8125rem;
+}
+.btn {
+  border: 1px solid #57738a;
+  padding: 5px 16px;
+}
+html:not(.on) .btn {
+  opacity: 0.5;
+}
+
+.report {
+  margin-top: clamp(1.5rem, 4vh, 3.5rem);
+  background: linear-gradient(120deg, rgba(var(--second), 0.16), rgba(var(--glow), 0.1)), #0d0a1c;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  --cut: 24px;
+}
+.who {
+  display: grid;
+  align-content: start;
+  padding: 22px 0;
+  background: rgba(6, 4, 14, 0.42);
+}
+.who button {
+  position: relative;
+  font: inherit;
+  text-align: left;
+  padding: 16px 30px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.who button:hover {
+  color: var(--frost);
+}
+.who [aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(var(--glow), 0.24), transparent);
+}
+.seen {
+  padding: 30px 42px 26px;
+  min-height: 324px;
+}
+.verdict {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+  max-width: 25ch;
+  min-height: 2.5em;
+}
+#log {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.75rem;
+  font:
+    1rem/1.4 "JetBrains Mono",
+    monospace;
+}
+#log li {
+  display: grid;
+  grid-template-columns: 7.4em 1fr;
+  align-items: center;
+  height: 44px;
+  border-top: 1px solid var(--seam);
+  overflow: hidden;
+}
+#log span {
+  color: var(--muted);
+}
+
+.gates {
+  min-height: 900px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.gates::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 4, 14, 0.88), rgba(6, 4, 14, 0.5) 45%, transparent 66%),
+    linear-gradient(var(--night) 1%, transparent 18%, transparent 80%, var(--night) 97%);
+}
+.gates .wrap {
+  position: relative;
+  z-index: 2;
+  padding: 110px 0;
+  display: grid;
+}
+/* Each state tells its own half, in the same place. */
+.way {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.way {
+  transition:
+    opacity 0.3s 0.2s,
+    visibility 0.3s 0.2s;
+}
+.on .way.dark,
+html:not(.on) .way.lit {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.gates h2 {
+  font-size: clamp(2.35rem, min(4.4vw, 6.6vh), 3.75rem);
+  max-width: 13ch;
+}
+.gates ol {
+  padding: 0;
+  list-style: none;
+  margin: 1.6rem 0 1.3rem;
+  max-width: 30rem;
+}
+.gates li {
+  text-wrap: balance;
+  padding: clamp(0.5rem, 1.25vh, 0.85rem) 0;
+  border-top: 1px solid var(--seam);
+}
+.gates b {
+  color: #fff;
+  font-weight: 500;
+}
+.gates p {
+  max-width: 30rem;
+}
+
+.nobody {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 1.5rem 3.5rem;
+  align-items: start;
+}
+.nobody .lede {
+  margin-top: 0.35rem;
+}
+@media (max-width: 70em) {
+  .nobody {
+    grid-template-columns: 1fr;
+  }
+  .nobody .lede {
+    margin-top: 0;
+    max-width: 52ch;
+  }
+  .nobody .lede + p {
+    max-width: 62ch;
+  }
+}
+.scroll {
+  overflow-x: auto;
+  margin-top: clamp(1.25rem, 3.5vh, 3.5rem);
+}
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+td,
+th {
+  text-align: left;
+  font-weight: 400;
+  padding: clamp(0.4rem, 1.3vh, 1.15rem) 1.5rem clamp(0.4rem, 1.3vh, 1.15rem) 0;
+  border-top: 1px solid var(--seam);
+  vertical-align: top;
+}
+thead td,
+thead th {
+  border: 0;
+  color: var(--muted);
+}
+thead .us {
+  font-size: 1.375rem;
+  color: var(--soft);
+}
+thead th {
+  vertical-align: bottom;
+}
+tr > :first-child {
+  width: 35%;
+  color: var(--muted);
+}
+.us {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(var(--glow), 0.17), rgba(var(--second), 0.16));
+  padding-left: 1.75rem;
+}
+.know {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vh, 20px) 20px;
+  margin-top: clamp(1.5rem, 4vh, 3.5rem);
+}
+.know > div {
+  --cut: 20px;
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  background: linear-gradient(120deg, rgba(var(--second), 0.16), rgba(var(--glow), 0.09)), #0d0a1c;
+}
+.know > div > div {
+  padding: clamp(16px, 2.7vh, 28px) 28px clamp(18px, 2.9vh, 30px);
+}
+/* Drawn like the brand's icons, in straight lines with square ends. Ember is the reader. */
+.know svg {
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 20px 26px;
+  background: rgba(6, 4, 14, 0.42);
+  fill: none;
+  stroke: #b9bfe2;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.know .me {
+  stroke: var(--ember);
+  stroke-width: 2;
+}
+.know .on-way {
+  fill: #0b0817;
+}
+.know h3 {
+  font-size: 1.4375rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.know p {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.say .cta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 20px;
+}
+.other {
+  justify-self: center;
+  padding: 4px 10px;
+  color: var(--text);
+  font-size: 1rem;
+  text-decoration-color: rgba(var(--glow), 0.6);
+  text-shadow: 0 1px 12px #06040e;
+  transition: color 0.25s;
+}
+.other:hover {
+  color: #fff;
+}
+/* What is said to the readers of some systems alone. */
+[data-os="mac"] .os:not(.mac),
+[data-os="linux"] .os:not(.linux),
+[data-os="windows"] .os:not(.windows),
+[data-os="ios"] .os:not(.ios),
+[data-os="android"] .os:not(.android) {
+  display: none;
+}
+b.os {
+  font-weight: inherit;
+}
+/* The guide to installing, in the form of the report above. */
+.guide {
+  text-align: left;
+  margin-top: 2.75rem;
+}
+html:not(.js) .guide {
+  grid-template-columns: 1fr;
+}
+html:not(.js) .guide .who {
+  display: none;
+}
+.js[data-pick="mac"] .for:not(.mac),
+.js[data-pick="linux"] .for:not(.linux),
+.js[data-pick="windows"] .for:not(.windows),
+.js[data-pick="ios"] .for:not(.ios),
+.js[data-pick="android"] .for:not(.android) {
+  display: none;
+}
+.steps {
+  min-width: 0;
+  min-height: 420px;
+  padding: 30px 42px 34px;
+}
+.for + .for {
+  margin-top: 3rem;
+}
+.js .for + .for {
+  margin-top: 0;
+}
+.steps h3 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+}
+.steps h4 {
+  margin: 1.5rem 0 0;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.js .steps h4 {
+  display: none;
+}
+.steps :is(p, pre, ol) {
+  margin: 1rem 0 0;
+}
+.steps ol {
+  padding-left: 1.3em;
+}
+.steps li + li {
+  margin-top: 0.35rem;
+}
+.get .steps .cta {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.steps .needs {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--seam);
+}
+.ways[hidden] {
+  display: none;
+}
+.ways button {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.ways button:hover {
+  color: var(--frost);
+}
+.ways [aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--live);
+}
+.steps pre {
+  position: relative;
+  padding: 14px 92px 14px 18px;
+  background: rgba(6, 4, 14, 0.6);
+  color: var(--frost);
+  font:
+    400 0.9375rem/1.65 "JetBrains Mono",
+    monospace;
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 5px 12px;
+  border: 0;
+  background: rgba(150, 150, 230, 0.18);
+  color: var(--frost);
+  font:
+    400 0.875rem/1.5 "Space Grotesk",
+    sans-serif;
+  cursor: pointer;
+}
+.copy:hover {
+  background: rgba(150, 150, 230, 0.32);
+}
+.chip {
+  justify-self: start;
+  align-self: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 90, 60, 0.45);
+  background: rgba(6, 4, 14, 0.5);
+  color: var(--ember);
+  font:
+    400 0.75rem/1.35 "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.get {
+  text-align: center;
+  padding: 11rem 0 10rem;
+  background:
+    radial-gradient(50% 62% at 50% 100%, rgba(var(--glow), 0.34), transparent),
+    radial-gradient(70% 80% at 50% 100%, rgba(var(--second), 0.3), transparent);
+}
+.get h2 {
+  margin: 1.75rem auto 0;
+  font-size: clamp(2.75rem, 7vw, 6rem);
+}
+.get .cta {
+  justify-content: center;
+} /* The brand's rune word: rune ink and its haze, 26px, over a 13px gloss. */
+.runes {
+  display: block;
+  margin: 0 auto;
+  width: 98px;
+  height: 21px;
+  fill: none;
+  stroke: #7b9cb4;
+  stroke-width: 1.3;
+  filter: drop-shadow(0 0 10px rgba(120, 165, 205, 0.3));
+}
+.gloss {
+  color: #93a2b5;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  margin-top: 12px;
+}
+.gloss i {
+  color: #d9e4ee;
+}
+.small {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+.runeline {
+  line-height: 0;
+}
+.runeline span {
+  display: inline-block;
+  cursor: help;
+}
+.runeline svg {
+  width: 126px;
+  height: 27px;
+  fill: none;
+  stroke: #7b9cb4;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 0 10px rgba(120, 165, 205, 0.3));
+}
+/* In the opening a small signature above the name, as on the other sites. */
+.say .runeline {
+  margin-bottom: 1.35rem;
+  opacity: 0.8;
+}
+.say .runeline svg {
+  width: 75px;
+  height: 16px;
+  stroke-width: 1.3;
+}
+@media (max-width: 53.75em) {
+  .say .runeline {
+    margin-bottom: 0.9rem;
+  }
+  .say .runeline svg {
+    width: 65px;
+    height: 14px;
+  }
+}
+footer .runeline {
+  margin-bottom: 14px;
+}
+footer .runeline svg {
+  width: 84px;
+  height: 18px;
+  stroke-width: 1.3;
+}
+footer p + p {
+  margin-top: 10px;
+}
+footer p:has(a) {
+  line-height: 1.8;
+}
+footer {
+  padding: 2.75rem 0 3.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 3rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  border-top: 1px solid var(--seam);
+}
+.shapes {
+  position: absolute;
+}
+.skip {
+  position: fixed;
+  z-index: 9;
+  left: 16px;
+  top: -80px;
+  padding: 0.6rem 1.1rem;
+  background: #fff;
+  color: var(--night);
+}
+.skip:focus {
+  top: 14px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The scroll itself moves each part into place, so nothing is ever late or
+   missing. Without scroll timelines the parts stand still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main h2,
+    main .lede,
+    .app,
+    .report,
+    .scroll,
+    .know {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 14%;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.3;
+    translate: 0 28px;
+  }
+}
+
+@media (max-width: 73.75em) {
+  .two {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 44px;
+  }
+  .head .m {
+    width: 44px;
+    height: 35px;
+  }
+  .safe {
+    font-size: 0.875rem;
+  }
+  .two h2 {
+    font-size: clamp(1.75rem, 9.4vw, 2.9rem);
+  }
+  .apps li {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+@media (max-width: 60em) {
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app {
+    max-width: 460px;
+  }
+}
+@media (max-width: 53.75em) {
+  h1 {
+    font-size: min(8.8vw, 3.4rem);
+  }
+  .nobody h2 {
+    font-size: min(8.5vw, 3.2rem);
+  }
+  .bar {
+    padding: 0 18px;
+    min-height: 60px;
+  }
+  .bar ul {
+    display: none;
+  }
+  .say {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    margin: 0 22px;
+    padding: 74px 0 26px;
+    max-width: none;
+  }
+  .say::before {
+    inset: 0 -22% auto -50%;
+    height: 480px;
+  }
+  .logo {
+    margin-bottom: 1.4rem;
+    gap: 14px;
+  }
+  .logo .m {
+    width: 54px;
+    height: 42px;
+  }
+  .logo .word {
+    height: 27px;
+    width: 104px;
+  }
+  .sub {
+    font-size: 1.125rem;
+    margin-top: 1rem;
+  }
+  .slot {
+    margin-top: 1.4rem;
+    height: 50px;
+  }
+  .dock {
+    --in: 12px;
+    width: calc(100% - 20px);
+    height: 74px;
+    gap: 14px;
+  }
+  .dock .sw {
+    --w: 84px;
+    --h: 44px;
+  }
+  .dock b {
+    font-size: 1.1875rem;
+  }
+  .dock span {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .dock.low {
+    left: 10px;
+    bottom: 10px;
+  }
+  .say .cta {
+    margin: auto 0 0;
+    padding-top: 1.5rem;
+    gap: 10px 8px;
+    align-items: center;
+  }
+  .say .cta span {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .say .cta .go {
+    grid-area: 1 / 1;
+  }
+  .other {
+    grid-area: 1 / 2;
+    justify-self: start;
+    padding: 4px 0;
+    white-space: nowrap;
+    font-size: 0.9375rem;
+  }
+  .say .cta .go {
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+  }
+  .hero {
+    min-height: max(100svh, 720px);
+  }
+  .chip {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: end;
+    align-self: end;
+    letter-spacing: 0.08em;
+  }
+  .know,
+  footer {
+    grid-template-columns: 1fr;
+  }
+  footer {
+    gap: 2.5rem;
+  }
+  .know {
+    gap: 14px;
+  }
+  .know > div {
+    grid-template-columns: 68px 1fr;
+  }
+  .know svg {
+    padding: 20px 12px;
+  }
+  .know > div > div {
+    padding: 20px 18px 22px;
+  }
+  .report {
+    grid-template-columns: 1fr;
+  }
+  .who {
+    padding: 10px 0;
+  }
+  .who button {
+    padding: 12px 24px;
+  }
+  .seen,
+  .steps {
+    padding: 28px 24px;
+  }
+  .guide .who {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .guide .who button {
+    padding: 8px 12px;
+  }
+  .guide .who [aria-pressed="true"] {
+    background: rgba(var(--glow), 0.24);
+  }
+  .steps pre {
+    padding: 14px 16px;
+    font-size: 0.875rem;
+  }
+  .copy {
+    position: static;
+    display: block;
+    margin-top: 10px;
+  }
+  .apps li {
+    grid-template-columns: 8.5rem 1fr;
+  }
+  .app {
+    padding: 14px 16px 18px;
+  }
+  .head {
+    gap: 12px;
+  }
+  .head .m {
+    width: 42px;
+    height: 33px;
+  }
+  .head p {
+    min-width: 0;
+  }
+  .safe {
+    white-space: normal;
+  }
+  .gates {
+    display: block;
+    min-height: 0;
+    padding-top: 580px;
+    scroll-margin-top: -170px;
+  }
+  .gates .wrap {
+    padding: 0 0 4rem;
+  }
+  .gates canvas,
+  .gates .still {
+    height: 600px;
+    bottom: auto;
+  }
+  .gates .still {
+    mask: linear-gradient(
+      90deg,
+      transparent calc(50% - 284px),
+      #000 calc(50% - 170px),
+      #000 calc(50% + 170px),
+      transparent calc(50% + 284px)
+    );
+  }
+  .gates::before {
+    background: linear-gradient(var(--night), transparent 60px, transparent 440px, var(--night) 590px);
+  }
+}
+@media (min-width: 53.8125em) and (max-width: 77.5em) {
+  .way > p:last-child {
+    max-width: 21rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Room for "Version 0.10.0" beside the line about Tor. */
+@media (max-width: 23.9em) {
+  .chip {
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 21.5em) {
+  .other {
+    grid-area: 3 / 1;
+  }
+  .say .chip {
+    grid-area: 4 / 1 / auto / -1;
+    justify-self: start;
+  }
+  .hero h1 {
+    font-size: 1.72rem;
+  }
+}
+/* A phone on its side has no room to spread the opening: it runs down. */
+@media (max-width: 53.75em) and (max-height: 600px) {
+  .hero {
+    min-height: 0;
+  }
+}
+/* Where the system sets the colours, the switch still shows its side. */
+@media (forced-colors: active) {
+  .sw i {
+    background: ButtonText;
+  }
+  .sw[aria-checked="true"] {
+    background: Highlight;
+  }
+  .go,
+  .quiet {
+    border: 1px solid;
+  }
+  .dock.low {
+    background: Canvas;
+    outline: 1px solid;
+  }
+  .who [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}
+
+/* A picture stands under each scene until its first frame is drawn. */
+.still {
+  position: absolute;
+  inset: 0;
+  background: 50% 0 / auto 100% no-repeat;
+}
+video.still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.hero {
+  background: url(/img/still-a0.avif) 50% 0 / auto calc(100% - 3px) no-repeat;
+}
+.on .hero {
+  background-image: url(/img/still-a1.avif);
+}
+.gates {
+  background: url(/img/still-c0.avif) 50% 3px / auto calc(100% - 6px) no-repeat;
+}
+.on .gates {
+  background-image: url(/img/still-c1.avif);
+}
+/* The beacons' picture is 2160 wide: on a wider window its sides fade out. */
+@media (min-width: 130em) {
+  .gates .still {
+    mask: linear-gradient(
+      90deg,
+      transparent calc(50% - 1080px),
+      #000 calc(50% - 800px),
+      #000 calc(50% + 800px),
+      transparent calc(50% + 1080px)
+    );
+  }
+  .gates {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--night) calc(50% - 1078px),
+        transparent calc(50% - 800px),
+        transparent calc(50% + 800px),
+        var(--night) calc(50% + 1078px)
+      ),
+      url(/img/still-c0.avif);
+    background-size:
+      100%,
+      auto calc(100% - 6px);
+    background-position:
+      0 0,
+      50% 3px;
+  }
+  .on .gates {
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--night) calc(50% - 1078px),
+        transparent calc(50% - 800px),
+        transparent calc(50% + 800px),
+        var(--night) calc(50% + 1078px)
+      ),
+      url(/img/still-c1.avif);
+  }
+}
+/* With no script there is nothing to turn: the page stands with Huntu on. */
+html:not(.js) :is(.sw, .dock, .slot, .apps, .what, .who, .app, .live) {
+  display: none;
+}
+html:not(.js) .brand {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+html:not(.js) .bar {
+  background: rgba(6, 4, 14, 0.86);
+}
+html:not(.js) .report,
+html:not(.js) .two {
+  grid-template-columns: minmax(0, 1fr);
+}
+html:not(.js) .seen {
+  min-height: 0;
+}
+html:not(.js) #log li {
+  height: auto;
+  padding: 0.6rem 0;
+}
+html:not(.js) .hero {
+  background-image: url(/img/full-a1.avif);
+}
+html:not(.js) .gates {
+  background-image: url(/img/full-c1.avif);
+}
+@media (max-width: 53.75em) {
+  .hero {
+    background-image: url(/img/still-a0-n.avif);
+  }
+  .on .hero {
+    background-image: url(/img/still-a1-n.avif);
+  }
+  html:not(.js) .hero {
+    background-image: url(/img/full-a1-n.avif);
+  }
+  /* The picture is 572 wide: on a wider window its sides fade out. */
+  .gates {
+    --pic: url(/img/still-c0-n.avif);
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--night) calc(50% - 284px),
+        transparent calc(50% - 170px),
+        transparent calc(50% + 170px),
+        var(--night) calc(50% + 284px)
+      ),
+      var(--pic) !important;
+    background-size:
+      100% 610px,
+      auto 600px !important;
+    background-position:
+      0 0,
+      50% 3px;
+  }
+  .on .gates {
+    --pic: url(/img/still-c1-n.avif);
+  }
+  html:not(.js) .gates {
+    --pic: url(/img/full-c1-n.avif);
+  }
+}
+/* On a phone the comparison stacks: the question, and the two answers. */
+@media (max-width: 43.75em) {
+  table,
+  tbody,
+  thead {
+    display: block;
+    min-width: 0;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--seam);
+  }
+  td,
+  th {
+    border: 0;
+    padding: 0.3rem 0.75rem 1rem 0;
+  }
+  tr > :first-child {
+    width: auto;
+    grid-column: 1 / -1;
+    padding: 0.9rem 0 0.15rem;
+    font-size: 1rem;
+  }
+  thead tr {
+    border: 0;
+  }
+  thead td {
+    display: none;
+  }
+  .us,
+  thead .us {
+    padding-left: 0.9rem;
+    padding-top: 0.3rem;
+  }
+  thead th {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    align-self: end;
+  }
+  thead th:first-of-type {
+    grid-column: auto !important;
+  }
+}
+/* The page for an address that does not exist. */
+.lost {
+  display: grid;
+  place-content: center;
+  min-height: 100svh;
+  padding: 24px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(6, 4, 14, 0.35), rgba(6, 4, 14, 0.75)),
+    url(/img/still-a1.avif) 50% 0 / cover;
+}
+.lost .sub {
+  max-width: none;
+}

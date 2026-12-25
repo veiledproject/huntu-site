@@ -1,0 +1,7 @@
+{#- The state of the release, as on the other sites: unreleased, the version
+    below 1.0, and nothing from 1.0 on. -#}
+{%- if not version -%}
+<b class="chip" title="The first release is in preparation.">Unreleased</b>
+{%- elif young -%}
+<b class="chip" title="The newest release. Before 1.0, much may still change.">Version {{ version }}</b>
+{%- endif -%}

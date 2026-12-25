@@ -41,8 +41,7 @@ sudo huntu install</pre>
       {% if not version or deb or rpm -%}
       <div class="how" data-name="One line">
         <h4>One line, for most systems</h4>
-        <pre>curl --proto '=https' --tlsv1.2 -fsSL https://packages.veiledproject.org/install.sh | sh -s -- huntu
-sudo huntu install</pre>
+        <pre>curl --proto '=https' --tlsv1.2 -fsSL https://packages.veiledproject.org/install.sh | sh -s -- huntu-app</pre>
         <p>The script adds the Veiled Project’s packages to your system, so updates come with its own.</p>
       </div>
       {%- endif %}
@@ -52,8 +51,7 @@ sudo huntu install</pre>
         <pre>curl --proto '=https' --tlsv1.2 -fsSLO https://packages.veiledproject.org/veiledproject-release.deb
 sudo apt install ./veiledproject-release.deb
 sudo apt update
-sudo apt install huntu
-sudo huntu install</pre>
+sudo apt install huntu-app</pre>
       </div>
       {%- endif %}
       {% if not version or rpm -%}
@@ -61,34 +59,36 @@ sudo huntu install</pre>
         <h4>Fedora, and RHEL 9 and later</h4>
         <pre>sudo rpm --import https://packages.veiledproject.org/key.asc
 sudo dnf install https://packages.veiledproject.org/veiledproject-release.rpm
-sudo dnf install huntu
-sudo huntu install</pre>
+sudo dnf install huntu-app</pre>
       </div>
       <div class="how" data-name="openSUSE">
         <h4>openSUSE</h4>
         <pre>sudo rpm --import https://packages.veiledproject.org/key.asc
 sudo zypper install https://packages.veiledproject.org/veiledproject-release.rpm
-sudo zypper install huntu
-sudo huntu install</pre>
+sudo zypper install huntu-app</pre>
+      </div>
+      {%- endif %}
+      {% if not version or deb or rpm -%}
+      <div class="then">
+        <p>Then open Huntu from your apps, let it install itself with your password, and turn it on.</p>
+        <p>On a server, install <code>huntu</code> in place of <code>huntu-app</code>, for the command alone. Then turn it on:</p>
+        <pre>sudo huntu install
+huntu on</pre>
       </div>
       {%- endif %}
       {% if not version or tar_x86 or tar_arm -%}
       <div class="how" data-name="Tarball">
         <h4>Tarball</h4>
+        <p>The command alone, without the app.</p>
         {% if version %}<p class="cta">{% if tar_x86 %}<a class="cut quiet" data-arch="x86" href="{{ tar_x86 }}">Download for x86-64</a>{% endif %}{% if tar_arm %}<a class="cut quiet" data-arch="arm" href="{{ tar_arm }}">Download for ARM64</a>{% endif %}</p>
         {% else %}<p>The download will be here with the first release.</p>
         {% endif %}<pre>tar -xzf huntu-*.tar.gz
-sudo ./huntu-*/huntu install</pre>
+sudo ./huntu-*/huntu install
+huntu on</pre>
       </div>
       {%- endif %}
       {% if on_linux -%}
-      <div class="then">
-        <p>Then let yourself control it:</p>
-        <pre>sudo usermod -aG huntu "$USER"</pre>
-        <p>Sign out and in again, and turn it on:</p>
-        <pre>huntu on</pre>
-      </div>
-      <p class="needs">For Linux with systemd and nftables.</p>
+      <p class="needs">For Linux with systemd and nftables.{% if not version or deb or rpm %} The app also needs OpenGL.{% endif %}</p>
       {%- endif %}
     </div>
     <div class="for windows"><h3>There is no Huntu for Windows yet.</h3><p>For now it is for Mac and Linux.</p></div>

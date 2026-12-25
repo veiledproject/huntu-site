@@ -1138,6 +1138,17 @@ html:not(.js) .guide .who {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.steps code {
+  color: var(--frost);
+  font:
+    400 0.9em "JetBrains Mono",
+    monospace;
+  font-variant-ligatures: none;
+}
+/* What follows a package. The tarball has its own last steps. */
+.js .for:has([data-name="Tarball"]:not([hidden])) .then {
+  display: none;
+}
 .copy {
   position: absolute;
   top: 8px;

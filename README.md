@@ -124,8 +124,8 @@ To serve it at the address that `config.toml` names:
 The MIT licence covers this site's code, text and images, not the names
 and marks it shows. Tor is a trademark of The Tor Project; all rights
 reserved. Huntu and this site are not endorsed or sponsored by, or
-affiliated with, the [Tor Project](https://www.torproject.org). Mac, macOS
-and Linux are trademarks of their owners.
+affiliated with, the [Tor Project](https://www.torproject.org). Mac, macOS,
+Windows and Linux are trademarks of their owners.
 
 ## Contributing
 

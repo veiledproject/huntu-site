@@ -93,8 +93,31 @@ huntu on</pre>
       <p class="needs">For Linux with systemd and nftables.{% if not version or deb or rpm %} The app also needs OpenGL.{% endif %}</p>
       {%- endif %}
     </div>
-    <div class="for windows"><h3>There is no Huntu for Windows yet.</h3><p>For now it is for Mac and Linux.</p></div>
-    <div class="for ios"><h3>There is no Huntu for iPhone and iPad yet.</h3><p>For now it is for Mac and Linux.</p></div>
-    <div class="for android"><h3>There is no Huntu for Android yet.</h3><p>For now it is for Mac and Linux.</p></div>
+    <div class="for windows">
+      {%- set its_version = for_windows %}
+      <div class="system"><h3>{% if on_windows %}Huntu for Windows{% else %}There is no Huntu for Windows yet.{% endif %}</h3>{% if on_windows %}{% include "partials/chip.html" %}{% endif %}</div>
+      {% if not version or win_x86 or win_arm -%}
+      <div class="how" data-name="App">
+        <h4>The app</h4>
+        {% if version %}<p class="cta">{% if win_x86 %}<a class="cut quiet" data-arch="x86" href="{{ win_x86 }}">Download{% if win_arm %} for x86-64{% endif %}</a>{% endif %}{% if win_arm %}<a class="cut quiet" data-arch="arm" href="{{ win_arm }}">Download for ARM64</a>{% endif %}</p>
+        {% else %}<p>The download will be here with the first release.</p>
+        {% endif %}<ol><li>Extract the download, and open <code>huntu-app</code> in it.</li><li>Let Huntu install itself, and choose Yes when Windows asks.</li><li>Turn it on from its icon beside the clock.</li></ol>
+      </div>
+      {%- endif %}
+      {% if not version or cmd_x86 or cmd_arm -%}
+      <div class="how" data-name="Command line">
+        <h4>The command alone</h4>
+        {% if version %}<p class="cta">{% if cmd_x86 %}<a class="cut quiet" data-arch="x86" href="{{ cmd_x86 }}">Download{% if cmd_arm %} for x86-64{% endif %}</a>{% endif %}{% if cmd_arm %}<a class="cut quiet" data-arch="arm" href="{{ cmd_arm }}">Download for ARM64</a>{% endif %}</p>
+        {% else %}<p>The download will be here with the first release.</p>
+        {% endif %}<p>Extract it, open a terminal in its folder, and choose Yes when Windows asks:</p>
+        <pre>.\huntu.exe install</pre>
+        <p>Then turn it on, in a new terminal:</p>
+        <pre>huntu on</pre>
+      </div>
+      {%- endif %}
+      {% if on_windows %}<p class="needs">For 64-bit Windows 10 and 11.</p>{% else %}<p>For now it is for {{ runs_on }}.</p>{% endif %}
+    </div>
+    <div class="for ios"><h3>There is no Huntu for iPhone and iPad yet.</h3><p>For now it is for {{ runs_on }}.</p></div>
+    <div class="for android"><h3>There is no Huntu for Android yet.</h3><p>For now it is for {{ runs_on }}.</p></div>
   </div>
 </div>

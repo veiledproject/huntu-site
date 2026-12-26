@@ -1576,6 +1576,16 @@ footer {
     font-size: 0.6875rem;
     letter-spacing: 0;
   }
+  /* Room for "For Mac, Windows and Linux" beside the button. */
+  .other {
+    font-size: 0.8125rem;
+  }
+}
+/* Windows can make a window as narrow as a phone, but its name is long. */
+@media (max-width: 26em) {
+  .go .windows {
+    display: none;
+  }
 }
 @media (max-width: 21.5em) {
   .other {

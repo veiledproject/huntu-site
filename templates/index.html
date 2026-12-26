@@ -15,7 +15,8 @@
 {%- set mac = "" -%}{%- set intel = "" -%}
 {%- set deb = false -%}{%- set rpm = false -%}
 {%- set tar_x86 = "" -%}{%- set tar_arm = "" -%}
-{%- set for_mac = "" -%}{%- set for_linux = "" -%}
+{%- set win_x86 = "" -%}{%- set win_arm = "" -%}{%- set cmd_x86 = "" -%}{%- set cmd_arm = "" -%}
+{%- set for_mac = "" -%}{%- set for_linux = "" -%}{%- set for_windows = "" -%}
 {%- if notice -%}
   {%- set lines = notice | split(pat="
 ") -%}
@@ -28,12 +29,19 @@
   {%- for platform, files in release.files -%}
     {%- for delivery, file in files -%}
       {%- if file.version is not matching(pat="^[0-9]+[.][0-9]+[.][0-9]+$") -%}{{ throw(message="the release notice names a file without a version") }}{%- endif -%}
-      {%- if delivery == "dmg" or delivery == "tarball" -%}
+      {%- if delivery == "dmg" or delivery == "tarball" or delivery == "zip" or delivery == "programs" -%}
         {%- if file.url is not starting_with(pat=repo ~ "/releases/download/") -%}{{ throw(message="the release notice leads elsewhere than Huntu's releases") }}{%- endif -%}
       {%- endif -%}
       {%- if platform == "macos-aarch64" and delivery == "dmg" -%}{%- set_global mac = file.url -%}{%- endif -%}
       {%- if platform == "macos-x86_64" and delivery == "dmg" -%}{%- set_global intel = file.url -%}{%- endif -%}
       {%- if platform is starting_with(pat="macos-") -%}{%- set_global for_mac = file.version -%}{%- endif -%}
+      {%- if platform is starting_with(pat="windows-") -%}
+        {%- set_global for_windows = file.version -%}
+        {%- if delivery == "programs" and platform == "windows-x86_64" -%}{%- set_global win_x86 = file.url -%}{%- endif -%}
+        {%- if delivery == "programs" and platform == "windows-aarch64" -%}{%- set_global win_arm = file.url -%}{%- endif -%}
+        {%- if delivery == "zip" and platform == "windows-x86_64" -%}{%- set_global cmd_x86 = file.url -%}{%- endif -%}
+        {%- if delivery == "zip" and platform == "windows-aarch64" -%}{%- set_global cmd_arm = file.url -%}{%- endif -%}
+      {%- endif -%}
       {%- if platform is starting_with(pat="linux-") -%}
         {%- set_global for_linux = file.version -%}
         {%- if delivery == "deb" -%}{%- set_global deb = true -%}{%- endif -%}
@@ -44,6 +52,9 @@
     {%- endfor -%}
   {%- endfor -%}
 {%- endif -%}
+{%- set on_windows = not version or win_x86 or win_arm or cmd_x86 or cmd_arm -%}
+{%- set runs_on = "Mac and Linux" -%}
+{%- if on_windows -%}{%- set runs_on = "Mac, Windows and Linux" -%}{%- endif -%}
 {%- set title = "Huntu: a free VPN that makes your computer’s connections anonymous" -%}
 {%- set code_public = config.extra.code_public or version -%}
 {%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is free and open source, with no account." -%}
@@ -80,7 +91,7 @@
  "url": "{{ config.base_url }}/",
  "applicationCategory": "SecurityApplication",
 {% if version %} "softwareVersion": "{{ version }}",
-{% endif %} "operatingSystem": "macOS 14 and later, Linux",
+{% endif %} "operatingSystem": "macOS 14 and later, {% if on_windows %}Windows 10 and 11, {% endif %}Linux",
  "isAccessibleForFree": true,
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
  "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
@@ -108,7 +119,7 @@
     <h1>Nothing changes. <br><em>Except who sees you.</em></h1>
     <p class="sub" id="under">Huntu is a free, open source VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
     <div class="slot" id="slot"></div>
-    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b></a><span>No account. No subscription.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux">Other platforms</b><b class="os windows ios android">For Mac and Linux</b></a>{% include "partials/chip.html" %}</p>
+    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b>{% if on_windows %}<b class="os windows"> for Windows</b>{% endif %}</a><span>No account. No subscription.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux{% if on_windows %} windows{% endif %}">Other platforms</b><b class="os{% if not on_windows %} windows{% endif %} ios android">For {{ runs_on }}</b></a>{% include "partials/chip.html" %}</p>
   </div>
 </header>
 <!-- The one switch of the page. It starts in the opening and follows. -->
@@ -199,7 +210,7 @@
   <svg class="runes" viewBox="-1 -1 84 18" aria-hidden="true"><path d="M3 0V16M3 7L9 1M3 11L9.5 4.5M23 0V16M19.5 10L26.5 6M39 16V0L44.5 5M59 16V0M54.5 5L59 0L63.5 5M74.5 16V0L80 3.5L74.5 8L80.5 16"/></svg><p class="gloss"><i lang="non">faldr</i> · a white linen hood</p>
   <h2>Put your <em>hood up.</em></h2>
   {% include "partials/install.html" %}
-  <p class="small">{% if for_mac and for_linux and for_mac != for_linux %}Version {{ for_mac }} for Mac and {{ for_linux }} for Linux.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} Free and open source.</p>
+  <p class="small">{% if (for_mac and for_mac != version) or (for_linux and for_linux != version) or (for_windows and for_windows != version) %}Versions: {% if for_mac %}{{ for_mac }} for Mac{% if for_linux or for_windows %}, {% endif %}{% endif %}{% if for_linux %}{{ for_linux }} for Linux{% if for_windows %}, {% endif %}{% endif %}{% if for_windows %}{{ for_windows }} for Windows{% endif %}.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} Free and open source.</p>
 </div></section>
 </main>
 <footer class="wrap">

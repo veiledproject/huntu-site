@@ -55,9 +55,9 @@
 {%- set on_windows = not version or win_x86 or win_arm or cmd_x86 or cmd_arm -%}
 {%- set runs_on = "Mac and Linux" -%}
 {%- if on_windows -%}{%- set runs_on = "Mac, Windows and Linux" -%}{%- endif -%}
-{%- set title = "Huntu: a free VPN that makes your computer’s connections anonymous" -%}
+{%- set title = "Huntu: a VPN that makes your computer’s connections anonymous" -%}
 {%- set code_public = config.extra.code_public or version -%}
-{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is free and open source, with no account." -%}
+{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is open source, with no account." -%}
 <!DOCTYPE html>
 <html lang="en" class="on" data-os="mac" data-pick="mac">
 <head>
@@ -92,8 +92,6 @@
  "applicationCategory": "SecurityApplication",
 {% if version %} "softwareVersion": "{{ version }}",
 {% endif %} "operatingSystem": "macOS 14 and later, {% if on_windows %}Windows 10 and 11, {% endif %}Linux",
- "isAccessibleForFree": true,
- "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
  "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
  "publisher": {"@type": "Organization", "name": "The Veiled Project", "url": "https://veiledproject.org/"}}
 </script>
@@ -117,9 +115,9 @@
     {% include "partials/runes.html" %}
     <p class="logo"><svg class="m" aria-hidden="true"><use href="#mark"/></svg>{% include "partials/word.html" %}</p>
     <h1>Nothing changes. <br><em>Except who sees you.</em></h1>
-    <p class="sub" id="under">Huntu is a free, open source VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
+    <p class="sub" id="under">Huntu is an open source VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
     <div class="slot" id="slot"></div>
-    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b>{% if on_windows %}<b class="os windows"> for Windows</b>{% endif %}</a><span>No account. No subscription.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux{% if on_windows %} windows{% endif %}">Other platforms</b><b class="os{% if not on_windows %} windows{% endif %} ios android">For {{ runs_on }}</b></a>{% include "partials/chip.html" %}</p>
+    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b>{% if on_windows %}<b class="os windows"> for Windows</b>{% endif %}</a><span>No account to create.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux{% if on_windows %} windows{% endif %}">Other platforms</b><b class="os{% if not on_windows %} windows{% endif %} ios android">For {{ runs_on }}</b></a>{% include "partials/chip.html" %}</p>
   </div>
 </header>
 <!-- The one switch of the page. It starts in the opening and follows. -->
@@ -187,7 +185,7 @@
     <tr><th scope="row">Who can see both you and where you go</th><td>The company that runs it</td><td class="us">No single one of them</td></tr>
     <tr><th scope="row">Your address on the internet</th><td>One at a time, for every site</td><td class="us">Usually a different one for each site</td></tr>
     <tr><th scope="row">Letting others reach your computer</th><td>Some offer it</td><td class="us">Yes, without showing where you are</td></tr>
-    <tr><th scope="row">What it costs</th><td>Usually a subscription</td><td class="us">Nothing, and no account</td></tr>
+    <tr><th scope="row">Signing up</th><td>Usually an account</td><td class="us">No account</td></tr>
     <tr><th scope="row">If it fails</th><td>Depends on its settings</td><td class="us">Your internet pauses, nothing gets out</td></tr>
     <tr><th scope="row">Speed</th><td>Usually faster</td><td class="us">Usually slower</td></tr>
     <tr><th scope="row">Video calls and online games</th><td>Yes</td><td class="us">Mostly no</td></tr>
@@ -222,7 +220,7 @@
     <p>Connects through <a href="https://www.torproject.org">the Tor network</a>.</p>
   </div>
   <div>
-    {% if code_public %}<p>Free and open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Free and open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
+    {% if code_public %}<p>Open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
     <p class="live">The switch on this page is a demonstration. It doesn’t change your own connection.</p>
     <p>Tor is a trademark of The Tor Project; all rights reserved. Huntu is produced independently and is not endorsed or sponsored by, or affiliated with, the Tor Project.</p>
   </div>

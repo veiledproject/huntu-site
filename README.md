@@ -1,6 +1,6 @@
 # Huntu's website
 
-The website of Huntu, a free VPN that makes a computer's connections
+The website of Huntu, a VPN that makes a computer's connections
 anonymous. It is one page, built with [Zola](https://www.getzola.org/).
 
 | Path | What it is |

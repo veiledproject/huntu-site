@@ -46,7 +46,7 @@
 {%- endif -%}
 {%- set title = "Huntu: a free VPN that makes your computer’s connections anonymous" -%}
 {%- set code_public = config.extra.code_public or version -%}
-{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is free, with no account." -%}
+{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is free and open source, with no account." -%}
 <!DOCTYPE html>
 <html lang="en" class="on" data-os="mac" data-pick="mac">
 <head>
@@ -106,9 +106,9 @@
     {% include "partials/runes.html" %}
     <p class="logo"><svg class="m" aria-hidden="true"><use href="#mark"/></svg>{% include "partials/word.html" %}</p>
     <h1>Nothing changes. <br><em>Except who sees you.</em></h1>
-    <p class="sub" id="under">Huntu is a free VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
+    <p class="sub" id="under">Huntu is a free, open source VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
     <div class="slot" id="slot"></div>
-    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b></a><span>{% if code_public %}Free and open source.{% else %}Free of charge.{% endif %} No account.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux">Other platforms</b><b class="os windows ios android">For Mac and Linux</b></a>{% include "partials/chip.html" %}</p>
+    <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b></a><span>No account. No subscription.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux">Other platforms</b><b class="os windows ios android">For Mac and Linux</b></a>{% include "partials/chip.html" %}</p>
   </div>
 </header>
 <!-- The one switch of the page. It starts in the opening and follows. -->
@@ -168,7 +168,7 @@
   <div class="nobody">
     <h2>A VPN asks <br>for your trust. <br><em>Huntu doesn’t need it.</em></h2>
     <div><p class="lede">Nobody runs Huntu for you. It has no operator, and no servers that your traffic passes, so there is no log to keep, sell or hand over.</p>
-    <p>Volunteers around the world pass your traffic on. No single one knows both you and where you go, so none needs your trust.</p></div>
+    <p>Volunteers around the world pass your traffic on. No single one knows both you and where you go, so none needs your trust.{% if code_public %} And the code is open, so anyone can check.{% endif %}</p></div>
   </div>
   <div class="scroll" tabindex="0" role="region" aria-label="An ordinary VPN and Huntu compared"><table>
     <thead><tr><td></td><th scope="col">An ordinary VPN</th><th scope="col" class="us">Huntu</th></tr></thead><tbody>
@@ -190,7 +190,7 @@
     <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M6 14V6H14M34 6H42V14M42 34V42H34M14 42H6V34"/><path d="M14 14H30L34 18V34H14Z"/><path class="me" d="M18.5 24.5L22.5 28.5L30 20.5"/></svg><div><h3>A few sites are wary</h3><p>Some ask you to prove that you’re human or to confirm a sign-in, and some turn Tor away.</p></div></div>
     <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M12 40H23L29 34V29L23 23H17L11 17V14L15 10H34"/><path d="M34 5H43V15H34Z"/><path class="on-way" d="M26.5 29H31.5V34H26.5ZM17.5 20.5H22.5V25.5H17.5ZM8.5 13H13.5V18H8.5Z"/><path class="me" d="M7 35.5L11.5 40L7 44.5L2.5 40Z"/></svg><div><h3>It’s a longer road</h3><p>Your connections make three stops on the way, so pages take longer to open.</p></div></div>
     <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M9 21H34L39 26V43H9Z"/><path d="M15 21V11L20 6H28L33 11V21"/><path class="me" d="M24 27.5L28 31.5L24 35.5L20 31.5Z"/></svg><div><h3>The padlock still matters</h3><p>On a site without https, the last computer on the way can read what you send. Your browser warns you about such sites.</p></div></div>
-    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M5 14H20L25 19V37H5Z"/><path d="M32 8V43M46 25.5H38M42 21L37.5 25.5L42 30"/><path class="me" d="M15 21L19.5 25.5L15 30L10.5 25.5Z"/></svg><div><h3>Nothing connects from outside</h3><p>Printers and other devices near you still work. But no one can reach your computer from the internet, and on a server that includes you, over SSH.</p></div></div>
+    <div class="cut"><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid" aria-hidden="true"><path d="M5 14H20L25 19V37H5Z"/><path d="M32 8V43M46 25.5H38M42 21L37.5 25.5L42 30"/><path class="me" d="M15 21L19.5 25.5L15 30L10.5 25.5Z"/></svg><div><h3>Closed to the outside</h3><p>Printers and other devices near you still work. But no one on the internet reaches your computer unless you allow it, as for SSH to a server. Whoever connects that way sees your real address.</p></div></div>
   </div>
 </section>
 
@@ -198,7 +198,7 @@
   <svg class="runes" viewBox="-1 -1 84 18" aria-hidden="true"><path d="M3 0V16M3 7L9 1M3 11L9.5 4.5M23 0V16M19.5 10L26.5 6M39 16V0L44.5 5M59 16V0M54.5 5L59 0L63.5 5M74.5 16V0L80 3.5L74.5 8L80.5 16"/></svg><p class="gloss"><i lang="non">faldr</i> · a white linen hood</p>
   <h2>Put your <em>hood up.</em></h2>
   {% include "partials/install.html" %}
-  <p class="small">{% if for_mac and for_linux and for_mac != for_linux %}Version {{ for_mac }} for Mac and {{ for_linux }} for Linux.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} {% if code_public %}Free and open source.{% else %}Huntu will be free and open source.{% endif %}</p>
+  <p class="small">{% if for_mac and for_linux and for_mac != for_linux %}Version {{ for_mac }} for Mac and {{ for_linux }} for Linux.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} Free and open source.</p>
 </div></section>
 </main>
 <footer class="wrap">
@@ -210,7 +210,7 @@
     <p>Connects through <a href="https://www.torproject.org">the Tor network</a>.</p>
   </div>
   <div>
-    {% if code_public %}<p>Free and open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Huntu will be open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
+    {% if code_public %}<p>Free and open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Free and open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
     <p class="live">The switch on this page is a demonstration. It doesn’t change your own connection.</p>
     <p>Tor is a trademark of The Tor Project; all rights reserved. Huntu is produced independently and is not endorsed or sponsored by, or affiliated with, the Tor Project.</p>
   </div>

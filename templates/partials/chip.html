@@ -1,7 +1,8 @@
 {#- The state of the release, as on the other sites: unreleased, the version
-    below 1.0, and nothing from 1.0 on. -#}
+    below 1.0, and nothing from 1.0 on. `its_version` is the version for one
+    system, where that is set. -#}
 {%- if not version -%}
 <b class="chip" title="The first release is in preparation.">Unreleased</b>
 {%- elif young -%}
-<b class="chip" title="The newest release. Before 1.0, much may still change.">Version {{ version }}</b>
+<b class="chip" title="The newest release. Before 1.0, much may still change.">Version {% if its_version %}{{ its_version }}{% else %}{{ version }}{% endif %}</b>
 {%- endif -%}

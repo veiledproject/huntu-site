@@ -1071,6 +1071,15 @@ html:not(.js) .guide .who {
   line-height: 1.25;
   color: #fff;
 }
+.system {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.system .chip {
+  align-self: center;
+}
 .steps h4 {
   margin: 1.5rem 0 0;
   color: #fff;

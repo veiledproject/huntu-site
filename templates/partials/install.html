@@ -11,7 +11,8 @@
   </div>
   <div class="steps">
     <div class="for mac">
-      <h3>{% if on_mac %}Huntu for Mac{% else %}There is no Huntu for Mac yet.{% endif %}</h3>
+      {%- set its_version = for_mac %}
+      <div class="system"><h3>{% if on_mac %}Huntu for Mac{% else %}There is no Huntu for Mac yet.{% endif %}</h3>{% if on_mac %}{% include "partials/chip.html" %}{% endif %}</div>
       {% if not version or dmg -%}
       <div class="how" data-name="App">
         <h4>The app</h4>
@@ -37,7 +38,8 @@ sudo huntu install</pre>
       {% if on_mac %}<p class="needs">For macOS 14 and later.</p>{% endif %}
     </div>
     <div class="for linux">
-      <h3>{% if on_linux %}Huntu for Linux{% else %}There is no Huntu for Linux yet.{% endif %}</h3>
+      {%- set its_version = for_linux %}
+      <div class="system"><h3>{% if on_linux %}Huntu for Linux{% else %}There is no Huntu for Linux yet.{% endif %}</h3>{% if on_linux %}{% include "partials/chip.html" %}{% endif %}</div>
       {% if not version or deb or rpm -%}
       <div class="how" data-name="One line">
         <h4>One line, for most systems</h4>

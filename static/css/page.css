@@ -973,6 +973,10 @@ tr > :first-child {
   grid-template-columns: 136px 1fr;
   background: linear-gradient(120deg, rgba(var(--second), 0.16), rgba(var(--glow), 0.09)), #0d0a1c;
 }
+/* A last card without a neighbour fills its row. */
+.know > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .know > div > div {
   padding: clamp(16px, 2.7vh, 28px) 28px clamp(18px, 2.9vh, 30px);
 }

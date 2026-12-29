@@ -112,6 +112,7 @@ function show(quick) {
   $(".is").textContent = on ? "On" : "Off";
   $(".safe").textContent = on ? "Your connections are anonymous." : "Your connections aren’t anonymous.";
   $("#net").textContent = on ? "Wi-Fi" : "–";
+  $("#by").textContent = on ? "Automatic" : "–";
   $$(".apps b").forEach((b) => cloak(b, b.dataset.x, quick));
   report(quick);
   if (calm) {

@@ -765,17 +765,41 @@ dd {
 .rows b {
   font-weight: 500;
 }
-.rows small {
-  display: block;
+.renew {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px 70px;
   color: #8a9bb0;
   font-size: 0.8125rem;
 }
-.btn {
-  border: 1px solid #57738a;
-  padding: 5px 16px;
+/* Only while Huntu is on; its place is kept, so nothing moves. */
+html:not(.on) .renew {
+  visibility: hidden;
 }
-html:not(.on) .btn {
-  opacity: 0.5;
+.btn {
+  flex: none;
+  border: 1px solid #57738a;
+  padding: 5px 14px;
+  color: var(--frost);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.more::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 2px 8px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+h4 .more {
+  float: right;
+}
+.on h4 .more {
+  color: var(--cold);
 }
 
 .report {
@@ -1341,6 +1365,9 @@ footer {
     width: 44px;
     height: 35px;
   }
+  .renew {
+    margin-left: 58px;
+  }
   .safe {
     font-size: 0.875rem;
   }
@@ -1523,6 +1550,11 @@ footer {
   .head .m {
     width: 42px;
     height: 33px;
+  }
+  .renew {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-left: 54px;
   }
   .head p {
     min-width: 0;

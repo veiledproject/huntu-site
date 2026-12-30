@@ -7,6 +7,10 @@ page that works without JavaScript and with reduced motion, and claims
 that are true. The site is built with Zola, at the release named
 in [`.github/zola/Dockerfile`](.github/zola/Dockerfile).
 
+The Veiled Project's
+[code of conduct](https://github.com/veiledproject/.github/blob/main/CODE_OF_CONDUCT.md)
+applies here.
+
 ## Making a change
 
 1. Run `zola serve --interface 127.0.0.1` and look at the page in a wide

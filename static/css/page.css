@@ -971,7 +971,8 @@ thead th {
 }
 thead .us {
   font-size: 1.375rem;
-  color: var(--soft);
+  /* Lighter than the rest, since it stands on the tint of its column. */
+  color: color-mix(in srgb, var(--soft) 80%, #fff);
 }
 thead th {
   vertical-align: bottom;

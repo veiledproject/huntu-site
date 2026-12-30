@@ -18,7 +18,9 @@ anonymous. It is one page, built with [Zola](https://www.getzola.org/).
 | `static/film/` | Short loops of the opening, for a browser without 3D graphics. |
 | `static/fonts/` | Space Grotesk and JetBrains Mono, cut down to Latin and the weights the page uses, each with its licence. |
 | `static/` | Also holds the icons, the web manifest and the image a shared link shows. Zola copies everything here as it is. |
-| `checks/check.py` | The checks the built page must pass. |
+| `checks/pages/files.py` | Reads the files of the built site: links, structure, metadata, the policy, and nothing loaded from another host. |
+| `checks/pages/browser.mjs` | Tries the built site in Chrome, with `chrome.mjs`, and in Safari's engine, with `webkit.swift`, beside it. |
+| `checks/pages/rules.json` | What the two checks need to know of this site. |
 | `.github/workflows/pages.yml` | Builds, checks and deploys the site with GitHub Actions. |
 | `.github/zola/Dockerfile` | The Zola release the site is built with: its official image, pinned by digest. |
 | `.github/dependabot.yml` | Proposes updates of the pinned actions and the Zola image each week, a week after their release. |
@@ -77,7 +79,7 @@ later. The build reads the release notice, so it needs the network; until
 `released` is `true`, it works without and shows "Unreleased".
 
     zola build
-    python3 checks/check.py
+    python3 checks/pages/files.py
 
 The release is named in one place, that Dockerfile. To build with
 exactly the image the published site uses:
@@ -85,11 +87,22 @@ exactly the image the published site uses:
     docker build --tag zola .github/zola
     docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/site" --workdir /site zola build
 
-The checks read `public/` only. They fail on an element left open, an id
+`files.py` reads `public/` only. It fails on an element left open, an id
 used twice, a link or a loaded file that does not exist, a page without a
-language or a title, a template value left unfilled, a page without the
-Content-Security-Policy, and anything that would be loaded from another
-host.
+language, a title or a description, a template value left unfilled, a page
+without a strict Content-Security-Policy, and anything that would be loaded
+from another host.
+
+After a change to how a page looks or behaves, try it in a browser too:
+
+    node checks/pages/browser.mjs --shots shots public
+
+It needs Node.js 22 or later and Chrome or Chromium. At several sizes it
+looks for errors, requests to other hosts, parts wider than the screen and
+anything that moves while the page loads. It also tries the page without
+scripts, with reduced motion, in forced colours and by keyboard, and measures
+contrast. Look at the pictures it leaves in `shots/`. On a Mac with Xcode's
+command line tools, `--webkit` tries Safari's engine as well.
 
 To look at the page while you change it:
 

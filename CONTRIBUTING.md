@@ -24,8 +24,10 @@ applies here.
    Huntu makes connections anonymous, not a person: a site still knows who
    signs in to it. Say "your browser, mail and apps", never "every app",
    since most video calls and games don't work through Tor.
-4. Run `zola build`, then `python3 checks/check.py` from the repository's
-   root. It must report no problems.
+4. Run `zola build`, then `python3 checks/pages/files.py` from the repository's
+   root. It must report no problems. After a change to how a page looks
+   or behaves, run `node checks/pages/browser.mjs --shots shots public` too,
+   and look at the pictures.
 
 Never write a version into the page: the build reads it from Huntu's
 release notice.

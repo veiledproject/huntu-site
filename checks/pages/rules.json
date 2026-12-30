@@ -1,0 +1,11 @@
+{
+  "site": "https://huntu.io",
+  "webgl": true,
+  "allow": [
+    {
+      "page": "=/",
+      "check": "scripts",
+      "why": "without scripts the page stands with Huntu on, so the switch, the demonstration it works and what is said with it off are left out"
+    }
+  ]
+}

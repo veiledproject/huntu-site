@@ -9,6 +9,7 @@ anonymous. It is one page, built with [Zola](https://www.getzola.org/).
 | `templates/index.html` | The page. |
 | `templates/partials/` | Parts of the page: the wordmark, the rune word, the state of the release, the guide to installing, and the policy that keeps the browser from loading anything from another host. |
 | `templates/404.html` | The page for an address that does not exist. |
+| `templates/sitemap.xml` | The list of pages for search engines, empty until `published` in `config.toml` is `true`. |
 | `static/css/page.css` | The styles. |
 | `static/js/first.js` | Runs before the page is drawn: marks that scripts run, tells the reader's system, and holds the strokes of the runes. |
 | `static/js/page.js` | The switch, the texts that change with it, the drawing of the app's window, and the guide to installing. |

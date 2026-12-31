@@ -112,7 +112,8 @@ export function program() {
   throw new Error("no Chrome is installed; CHROME names one that is elsewhere");
 }
 
-/** Starts a Chrome of its own, with a new profile. `open` gives a page of it. */
+/** Starts a Chrome of its own, with a new profile. `open` gives a page of it. `limit` is
+ * how many ms Chrome may take for one answer, such as a picture, and a page to load. */
 export async function launch({ flags = ["--disable-3d-apis"], limit = 20000 } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "pages-"));
   const chrome = spawn(
@@ -243,7 +244,7 @@ const PLAIN = {
  * and in it a store of its own, so that pages don't see each other. */
 export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, mobile = false } = {}) {
   const browser = chrome ?? (await launch({ flags, limit }));
-  // How long a page may take to load.
+  // How long a page may take to load, which is as long as an answer.
   const limits = browser.limit;
   const { browserContextId } = await browser.send("Target.createBrowserContext");
   // In a window of its own: a page behind another draws nothing, and waits.
@@ -327,15 +328,22 @@ export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, m
     } finally {
       clearTimeout(timer);
     }
-    // A film or a stream may never end, so this has an end of its own.
-    for (let quiet = 0, tries = 0; quiet < 4 && tries < 60; tries++) {
-      await wait(50);
-      quiet = pending.size ? 0 : quiet + 1;
-    }
+    await quiet(4);
     // Without scripts nothing on the page can say when it is ready.
-    if (live) await run("document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => done())))");
+    if (live) await beside("() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => done())))");
     else await wait(200);
     await wait(more);
+  };
+  /** Waits until the page has asked for nothing `times` times in a row, 50 ms apart. A film
+   * or a stream may never end, so this ends after 3 s in any case, and returns whether the
+   * page was quiet. */
+  const quiet = async (times = 1) => {
+    let still = 0;
+    for (let tries = 0; still < times && tries < 60; tries++) {
+      if (tries || times > 1) await wait(50);
+      still = pending.size ? 0 : still + 1;
+    }
+    return still >= times;
   };
   const mouse = (type, x, y, buttons = 0) =>
     send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1, buttons });
@@ -405,11 +413,15 @@ export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, m
   const screens = async (see, step = 1) => {
     const height = Math.round((await run("innerHeight")) * step);
     for (let i = 0; i < 100; i++) {
-      const more = await run(`(async () => {
-        scrollTo({ top: ${i * height}, behavior: "instant" });
-        ${REST}
-        return scrollY + innerHeight < document.documentElement.scrollHeight - 1;
-      })()`);
+      // Beside the page, whose own clock may be held still.
+      const more = await beside(
+        `async (top) => {
+          scrollTo({ top, behavior: "instant" });
+          ${REST}
+          return scrollY + innerHeight < document.documentElement.scrollHeight - 1;
+        }`,
+        i * height,
+      );
       await see(i + 1);
       if (!more) break;
     }
@@ -425,6 +437,7 @@ export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, m
     run,
     size,
     go,
+    quiet,
     key,
     media,
     scripts,

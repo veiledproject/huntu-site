@@ -20,8 +20,11 @@ anonymous. It is one page, built with [Zola](https://www.getzola.org/).
 | `static/fonts/` | Space Grotesk and JetBrains Mono, cut down to Latin and the weights the page uses, each with its licence. |
 | `static/` | Also holds the icons, the web manifest and the image a shared link shows. Zola copies everything here as it is. |
 | `checks/pages/files.py` | Reads the files of the built site: links, structure, metadata, the policy, and nothing loaded from another host. |
-| `checks/pages/browser.mjs` | Tries the built site in Chrome, with `chrome.mjs`, and in Safari's engine, with `webkit.swift`, beside it. |
-| `checks/pages/rules.json` | What the two checks need to know of this site. |
+| `checks/pages/browser.mjs` | Tries the built site in Chrome, with `chrome.mjs` beside it, in Safari's engine, with `webkit.swift`, and in Firefox. |
+| `checks/pages/rules.json` | What `files.py` and `browser.mjs` need to know of this site. |
+| `checks/pages/live.py` | Compares the published site with the build, and tries its certificate, redirects and 404. |
+| `checks/source/documents.py` | Checks the Markdown files: links, headings and code blocks. |
+| `checks/source/pinned.py` | Checks that the Zola image and the workflow's actions are pinned. |
 | `.github/workflows/pages.yml` | Builds, checks and deploys the site with GitHub Actions. |
 | `.github/zola/Dockerfile` | The Zola release the site is built with: its official image, pinned by digest. |
 | `.github/dependabot.yml` | Proposes updates of the pinned actions and the Zola image each week, a week after their release. |
@@ -102,8 +105,18 @@ It needs Node.js 22 or later and Chrome or Chromium. At several sizes it
 looks for errors, requests to other hosts, parts wider than the screen and
 anything that moves while the page loads. It also tries the page without
 scripts, with reduced motion, in forced colours and by keyboard, and measures
-contrast. Look at the pictures it leaves in `shots/`. On a Mac with Xcode's
-command line tools, `--webkit` tries Safari's engine as well.
+contrast. Look at the pictures it leaves in `shots/`. `--firefox` tries
+Firefox as well and, on a Mac with Xcode's command line tools, `--webkit`
+tries Safari's engine. To see what a change does to the pictures, keep those
+of the build before it, and compare:
+
+    node checks/pages/browser.mjs --shots shots/before public
+    node checks/pages/browser.mjs --shots shots/after --against shots/before public
+
+After a change to a Markdown file, the Zola image or the workflow:
+
+    python3 checks/source/documents.py
+    python3 checks/source/pinned.py
 
 To look at the page while you change it:
 
@@ -120,6 +133,10 @@ rebuilds on every push to `main`, every day, and on demand, so that Huntu's
 release workflow can start it once the notice of a release is served.
 GitHub turns off scheduled workflows in a repository with no activity for 60
 days; run the workflow by hand to turn the daily rebuild back on.
+
+Once the site is deployed, the last job of the workflow compares it with the
+build that it uploaded, by `checks/pages/live.py`. The host may serve the old
+files for some minutes, so the job tries for up to ten.
 
 To serve it at the address that `config.toml` names:
 

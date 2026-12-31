@@ -24,15 +24,37 @@ applies here.
    Huntu makes connections anonymous, not a person: a site still knows who
    signs in to it. Say "your browser, mail and apps", never "every app",
    since most video calls and games don't work through Tor.
-4. Run `zola build`, then `python3 checks/pages/files.py` from the repository's
-   root. It must report no problems. After a change to how a page looks
-   or behaves, run `node checks/pages/browser.mjs --shots shots public` too,
-   and look at the pictures. After a change to a Markdown file, the Zola
-   image or the workflow, run `python3 checks/source/documents.py` and
-   `python3 checks/source/pinned.py`.
+4. Run the checks that the next section names.
 
 Never write a version into the page: the build reads it from Huntu's
 release notice.
+
+## What to run
+
+[README.md](README.md#building-and-checking) gives the commands. All that you run
+must report no problems.
+
+| After a change to | Run | Takes |
+|-------------------|-----|-------|
+| Text | `zola build`, `files.py` | Some seconds |
+| How a page looks or behaves | Those for text, then `browser.mjs`, and look at the pictures | About two minutes |
+| A Markdown file, the Zola image or the workflow | `documents.py`, `pinned.py` | A second |
+
+The checks find every page by themselves, so a new page needs no test of its own.
+If a page has a good reason to differ from what they ask, give it an entry with
+that reason in `checks/pages/rules.json`.
+
+If the page and Huntu disagree, find out which is wrong. The page describes what
+Huntu does, and never promises more. A fault in Huntu is fixed there.
+
+## Review
+
+No check runs on a pull request, only once it is merged, so say in it what you
+ran and what you looked at. It needs one approval, with every thread resolved,
+and is merged by squash or rebase.
+
+A contribution is taken under the licence of this repository, the
+[MIT licence](LICENSE-MIT).
 
 ## Commit messages
 

@@ -207,7 +207,10 @@ function ride(quick) {
   );
 }
 addEventListener("resize", () => ride(true));
-new ResizeObserver(() => ride(true)).observe($(".say"));
+// On a phone the opening keeps its height when its text wraps anew, as when the
+// font arrives, so each of its parts is watched too.
+const laid = new ResizeObserver(() => ride(true));
+[$(".say"), ...$(".say").children].forEach((e) => laid.observe(e));
 const spots = ["top", "same", "see", "tor", "vpn", "know", "get"].map((id) => document.getElementById(id));
 function where() {
   const m = innerHeight * 0.55,

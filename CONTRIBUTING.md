@@ -13,18 +13,22 @@ applies here.
 
 ## Making a change
 
-1. Run `zola serve --interface 127.0.0.1` and look at the page in a wide
+1. Make the change. The table in [README.md](README.md) says which file holds
+   what.
+2. Run `zola serve --interface 127.0.0.1` and look at the page in a wide
    and a narrow window, with the switch off and on, with your system set
    to reduce motion, and with JavaScript off. Work the switch with the
    keyboard too. After a change to a scene, look at it in Safari and
    Firefox as well.
-2. After a change to how a scene looks, render its pictures and films
-   again, or they no longer match it.
-3. Say only what Huntu's README says, and keep the limits it names.
+3. Agree on a change to how a scene looks with the maintainer first. The
+   pictures and films of the scenes have to be rendered again to match, and
+   nothing in this repository does that.
+4. Say only what Huntu's README says, and keep the limits it names.
    Huntu makes connections anonymous, not a person: a site still knows who
    signs in to it. Say "your browser, mail and apps", never "every app",
-   since most video calls and games don't work through Tor.
-4. Run the checks that the next section names.
+   since calls that go straight from one person to the other don't work
+   through Tor, and many games don't either.
+5. Run the checks that the next section names.
 
 Never write a version into the page: the build reads it from Huntu's
 release notice.
@@ -67,7 +71,7 @@ squash merge makes it the commit's first line.
 
 | Area | What it covers |
 |------|----------------|
-| `page` | The markup and text in `templates/`, `static/js/page.js` and `static/js/first.js`. |
+| `page` | The markup and text in `templates/` and `content/_index.md`, `config.toml`, `static/js/page.js` and `static/js/first.js`. |
 | `style` | `static/css/` and `static/fonts/`. |
 | `scenes` | `static/js/scenes.js`, `static/js/raven.js`, `static/img/` and `static/film/`. |
 | `icons` | The icons, the web manifest and the social preview. |

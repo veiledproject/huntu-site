@@ -6,9 +6,10 @@ anonymous. It is one page, served at <https://huntu.io/> and built with
 
 | Path | What it is |
 |------|------------|
-| `config.toml` | Zola's settings: the site's address, whether search engines may list it, where the newest release is announced, the address of Huntu's repository and whether it is public, and whether Homebrew has Huntu. |
+| `config.toml` | Zola's settings: the site's address, whether search engines may list it, where the newest release is announced and whether there is one, the address of Huntu's repository and whether it is public, and whether Homebrew has Huntu. |
 | `templates/index.html` | The page. |
 | `templates/partials/` | Parts of the page: the wordmark, the rune word, the state of the release, the guide to installing, and the policy that keeps the browser from loading anything from another host. |
+| `content/_index.md` | The page's entry; it holds no text of its own. |
 | `templates/404.html` | The page for an address that does not exist. |
 | `templates/sitemap.xml` | The list of pages for search engines, empty until `published` in `config.toml` is `true`. |
 | `static/css/page.css` | The styles. |
@@ -60,7 +61,7 @@ In the names of pictures and films, `a` is the valley and `c` the beacons,
   From then on it lists those that the notice has files for, and Homebrew
   where `homebrew` in `config.toml` is `true`. Downloads come from the notice,
   and must be files of the releases of Huntu's repository. The commands are
-  those of [packages.veiledproject.org](https://packages.veiledproject.org).
+  those of `packages.veiledproject.org`.
 
 The page keeps these rules:
 

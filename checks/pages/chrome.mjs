@@ -212,7 +212,7 @@ export async function launch({ flags = ["--disable-3d-apis"], limit = 20000 } = 
     process.off("exit", end);
     remove();
   };
-  return { send, heard, close };
+  return { send, heard, close, limit };
 }
 
 /** For the text of a function that runs `beside` a page: `pixels` reads a picture. */
@@ -243,6 +243,8 @@ const PLAIN = {
  * and in it a store of its own, so that pages don't see each other. */
 export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, mobile = false } = {}) {
   const browser = chrome ?? (await launch({ flags, limit }));
+  // How long a page may take to load.
+  const limits = browser.limit;
   const { browserContextId } = await browser.send("Target.createBrowserContext");
   // In a window of its own: a page behind another draws nothing, and waits.
   const { targetId } = await browser.send("Target.createTarget", {
@@ -315,7 +317,7 @@ export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, m
     let timer;
     const over = new Promise((done, fail) => {
       loaded = done;
-      timer = setTimeout(() => fail(new Error(`${url} did not load in 20 s`)), 20000);
+      timer = setTimeout(() => fail(new Error(`${url} did not load in ${limits / 1000} s`)), limits);
     });
     over.catch(() => {});
     try {
@@ -433,6 +435,26 @@ export async function open({ chrome, flags, limit, W = 1440, H = 813, dpr = 1, m
     about,
     asked,
     weight,
+    /** The page as another system would have it: Chrome's name for itself, and how many
+     * fingers its screen knows. Both hold from the next `go`. */
+    system: async (userAgent, touches = 0) => {
+      await send("Emulation.setUserAgentOverride", { userAgent });
+      await send("Emulation.setTouchEmulationEnabled", { enabled: touches > 0, maxTouchPoints: touches || 1 });
+    },
+    /** Lets no address load that has one of these in it, `*` standing for anything; none
+     * lets all load again. */
+    block: (...urls) => send("Network.setBlockedURLs", { urls }),
+    /** Drags a finger, on a page that knows one, by `mobile` and `system`. */
+    swipe: async (x, y, by, steps = 10) => {
+      const finger = (type, at) =>
+        send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: at, y }] });
+      await finger("touchStart", x);
+      for (let i = 1; i <= steps; i++) {
+        await finger("touchMove", x + (by * i) / steps);
+        await wait(16);
+      }
+      await finger("touchEnd");
+    },
     click: async (x, y) => (await mouse("mousePressed", x, y, 1), await mouse("mouseReleased", x, y)),
     drag: async (x, y, by, steps = 10) => {
       await mouse("mousePressed", x, y, 1);

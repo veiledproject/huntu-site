@@ -63,7 +63,8 @@
 //     "leave": ["/api/"],
 //     "allow": [{ "page": "/map/", "check": "width", "why": "a map scrolls" }] }
 //
-// `webgl` draws 3D in software, which makes every page slower. Without it a page that
+// `webgl` draws 3D in software, which makes every page slower: an answer may then take a
+// minute, and not 20 s. Without it a page that
 // asks for WebGL has an error, since it is not tried as readers see it.
 //
 // `ready` is a selector, for pages that a server or a socket fills: each try waits up to
@@ -645,7 +646,7 @@ async function main(words) {
   }
 
   const web = address ? { url: address.href, close() {} } : await serve(site);
-  const chrome = await launch(rules.webgl ? { flags: soft } : {});
+  const chrome = await launch(rules.webgl ? { flags: soft, limit: 60000 } : {});
   const found = new Set(),
     used = new Set(),
     unfinished = new Set();

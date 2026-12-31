@@ -57,7 +57,7 @@
 {%- if on_windows -%}{%- set runs_on = "Mac, Windows and Linux" -%}{%- endif -%}
 {%- set title = "Huntu: a VPN that makes your computer’s connections anonymous" -%}
 {%- set code_public = config.extra.code_public or version -%}
-{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before. It is open source, with no account." -%}
+{%- set about = "Turn Huntu on, and your computer’s connections are anonymous. Your browser, mail and apps work as before, with no account." -%}
 <!DOCTYPE html>
 <html lang="en" class="on" data-os="mac" data-pick="mac">
 <head>
@@ -92,7 +92,6 @@
  "applicationCategory": "SecurityApplication",
 {% if version %} "softwareVersion": "{{ version }}",
 {% endif %} "operatingSystem": "macOS 14 and later, {% if on_windows %}Windows 10 and 11, {% endif %}Linux",
- "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
  "publisher": {"@type": "Organization", "name": "The Veiled Project", "url": "https://veiledproject.org/"}}
 </script>
 <link rel="preload" href="/img/still-a0.avif" as="image" type="image/avif" media="(min-width: 53.8125em)">
@@ -115,7 +114,7 @@
     {% include "partials/runes.html" %}
     <p class="logo"><svg class="m" aria-hidden="true"><use href="#mark"/></svg>{% include "partials/word.html" %}</p>
     <h1>Nothing changes. <br><em>Except who sees you.</em></h1>
-    <p class="sub" id="under">Huntu is an open source VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
+    <p class="sub" id="under">Huntu is a VPN that makes your computer’s connections anonymous. Use your browser, mail and apps as always.</p>
     <div class="slot" id="slot"></div>
     <p class="cta"><a class="go cut" href="#get">Get Huntu<b class="os mac"> for Mac</b><b class="os linux"> for Linux</b>{% if on_windows %}<b class="os windows"> for Windows</b>{% endif %}</a><span>No account to create.<br>Runs on the <a href="https://www.torproject.org">Tor</a>™ network.</span><a class="other" href="#get"><b class="os mac linux{% if on_windows %} windows{% endif %}">Other platforms</b><b class="os{% if not on_windows %} windows{% endif %} ios android">For {{ runs_on }}</b></a>{% include "partials/chip.html" %}</p>
   </div>
@@ -178,7 +177,7 @@
   <div class="nobody">
     <h2>A VPN asks <br>for your trust. <br><em>Huntu doesn’t need it.</em></h2>
     <div><p class="lede">Nobody runs Huntu for you. It has no operator, and no servers that your traffic passes, so there is no log to keep, sell or hand over.</p>
-    <p>Volunteers around the world pass your traffic on. No single one knows both you and where you go, so none needs your trust.{% if code_public %} And the code is open, so anyone can check.{% endif %}</p></div>
+    <p>Volunteers around the world pass your traffic on. No single one knows both you and where you go, so none needs your trust.{% if code_public %} And the code is public, so anyone can check.{% endif %}</p></div>
   </div>
   <div class="scroll" tabindex="0" role="region" aria-label="An ordinary VPN and Huntu compared"><table>
     <thead><tr><td></td><th scope="col">An ordinary VPN</th><th scope="col" class="us">Huntu</th></tr></thead><tbody>
@@ -210,7 +209,7 @@
   <svg class="runes" viewBox="-1 -1 84 18" aria-hidden="true"><path d="M3 0V16M3 7L9 1M3 11L9.5 4.5M23 0V16M19.5 10L26.5 6M39 16V0L44.5 5M59 16V0M54.5 5L59 0L63.5 5M74.5 16V0L80 3.5L74.5 8L80.5 16"/></svg><p class="gloss"><i lang="non">faldr</i> · a white linen hood</p>
   <h2>Put your <em>hood up.</em></h2>
   {% include "partials/install.html" %}
-  <p class="small">{% if (for_mac and for_mac != version) or (for_linux and for_linux != version) or (for_windows and for_windows != version) %}Versions: {% if for_mac %}{{ for_mac }} for Mac{% if for_linux or for_windows %}, {% endif %}{% endif %}{% if for_linux %}{{ for_linux }} for Linux{% if for_windows %}, {% endif %}{% endif %}{% if for_windows %}{{ for_windows }} for Windows{% endif %}.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %} Open source.</p>
+  <p class="small">{% if (for_mac and for_mac != version) or (for_linux and for_linux != version) or (for_windows and for_windows != version) %}Versions: {% if for_mac %}{{ for_mac }} for Mac{% if for_linux or for_windows %}, {% endif %}{% endif %}{% if for_linux %}{{ for_linux }} for Linux{% if for_windows %}, {% endif %}{% endif %}{% if for_windows %}{{ for_windows }} for Windows{% endif %}.{% elif version %}Version {{ version }}.{% else %}Not released yet. These steps will work from the first release on.{% endif %}</p>
 </div></section>
 </main>
 <footer class="wrap">
@@ -222,7 +221,6 @@
     <p>Connects through <a href="https://www.torproject.org">the Tor network</a>.</p>
   </div>
   <div>
-    {% if code_public %}<p>Open source, under the <a href="{{ repo }}/blob/main/LICENSE-MIT">MIT</a> or <a href="{{ repo }}/blob/main/LICENSE-APACHE">Apache 2.0</a> licence, at your choice.</p>{% else %}<p>Open source, under the MIT or Apache 2.0 licence, at your choice.</p>{% endif %}
     <p class="live">The switch on this page is a demonstration. It doesn’t change your own connection.</p>
     <p>Tor is a trademark of The Tor Project; all rights reserved. Huntu is produced independently and is not endorsed or sponsored by, or affiliated with, the Tor Project.</p>
   </div>
